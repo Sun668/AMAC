@@ -1,0 +1,534 @@
+{
+  "schema": "research-experiment-parameters-v1",
+  "status": "frozen",
+  "experiment_id": "exp_2026_10_28_amac_information_ablation",
+  "run_id": "information_blocks_v1",
+  "condition": "information_ablation",
+  "created_at": "2026-10-28T03:54:59.076077+00:00",
+  "source": {
+    "commit": "d760a54f93e1568a25e838e352e467f10faf80bf",
+    "dirty": true,
+    "binding": "All effective used source content-bound; isolated new experiment; prior source archives unchanged",
+    "file_hashes": {
+      "scripts/common.py": "910b5549492831ddb1aba916e18257f2b2b7e0e094ac08e8520464460c19a367",
+      "scripts/eco_adapter.py": "8e9421ef283699d0c8ea5b4636cc0e94a6a692435be0074d2dbbc9f516b4cb8d",
+      "scripts/formal.py": "6df26c7199d2c17a8014889105786d07a23d8f73a0eaf2a46ca6376dcfadb6dd",
+      "scripts/freeze_ablation.py": "39bcd4160b2cd158849cd1f5bbdb96e9d195de468d7b3525c5b7162616c6b74c",
+      "scripts/legacy_base.py": "1eba8fe2dcd2b72776e1a430a29ce71b4aef4ffa8bc0a8b6e1d084af797cbf3a",
+      "scripts/run_ablation.py": "aee259428a6f57841e5107d8e0e67529ccedd4f425c09bb504e69b2d7256a696",
+      "scripts/run_nested.py": "3d5850eedc3793f97fce3432a267e79ce14ac3ddb4dd70d384e7f42c12a3e62a",
+      "scripts/validate.py": "00daace5946f35ce44d71b93067bbb36269b86587c2f5429bd9da3cf2eb43b3a",
+      "scripts/validate_ablation.py": "02a19388f5764109b07d1ecbe98ee14e57f5cdaf8223527dc422b083f218929b",
+      "tests/test_ablation_runner.py": "cf61274ad212757c93b76fef3fe40ba1bf70e73728d334108c7e8532919aba5a",
+      "tests/test_independent_validator.py": "abf761f6f8d68d6d32c1e27711dead6e852206adaf815a9c9ce6e3cd50ee66e2",
+      ".codex/research-governor.json": "c1ba798cc98431f1ede8d13533c2d57a9ae9ca688aa2ada36d2cb114ba1955b3",
+      "requirements-lock.txt": "8b2169c6c17835729b3910202d1aba2144f6a2402855306b41633d61183dc9ba",
+      "README.md": "9afbc4fff6fe05209c222406ee77b38add1926cfbb4805f3d82182a1c1279559"
+    }
+  },
+  "hypothesis": {
+    "primary": "Removing all stage/modality-availability information changes H0 committed error relative to the full block; report prediction-only minus full E with paired source-prefix interval.",
+    "expected_direction": "Full features may reduce error because reliability can differ across visible modality subsets; a valid null/negative result does not fail the study.",
+    "secondary": "Prediction+stage assesses modality identity beyond arrival stage; availability-only assesses the complement; delta=0 isolates the selected margin policy with identical scores; LR tests architectural dependence.",
+    "scope": "Retrospective block/policy comparisons using previously inspected data and frozen upstream predictions; no causal claim at unequal exposure and no risk bound."
+  },
+  "dataset": {
+    "name": "CH-SIMS v2 exact historical processed input",
+    "sha256": "c5327d86ff1521395935d7b2929a3d3a56a9770a32edeb1feb16eac89177f8c5",
+    "artifacts": {
+      "raw": {
+        "path": "data/processed/unaligned.pkl",
+        "sha256": "c5327d86ff1521395935d7b2929a3d3a56a9770a32edeb1feb16eac89177f8c5"
+      },
+      "pooled": {
+        "path": "data/processed/pooled_v1.npz",
+        "sha256": "fa9fdb6c366886355e44a3f382dee9215a92638fac5982c3ce1d48d07c75ea56"
+      },
+      "folds": {
+        "path": "data/processed/folds_v1.json",
+        "sha256": "f4c2cd49681a2bf7d463f2be4774c2f0f641d3d7d28f44577abe214c1699aad9"
+      },
+      "upstream_parameters": {
+        "path": "data/upstream/parameters.json",
+        "sha256": "31d0964ff43a1a16a9cd2fd8348aeb4d718cf06c95e940053c7dd5ba74f1bc54"
+      },
+      "upstream_validator": {
+        "path": "data/upstream/validator.json",
+        "sha256": "40bcc6efc5f4a62ed11925a742cae680765d60d3a13608c276c08dae32d267cf"
+      },
+      "upstream_decision": {
+        "path": "data/upstream/decision.json",
+        "sha256": "0fd9258698f78583e8fdde865e855d798b2b2797aaf17347f2f1ae778f05ec6f"
+      },
+      "upstream_fold_0": {
+        "path": "data/upstream/fold_0/upstream_predictions.npz",
+        "sha256": "ad60ed2671717e1f484d58b6a8630c7327aed0987c94cc228f87418ebb725a32"
+      },
+      "baseline_test_fold_0": {
+        "path": "data/upstream/fold_0/test_paths.npz",
+        "sha256": "26f463d7996cba42e54900f41796a29486684f29f3d031a204d87e8408aaa2c1"
+      },
+      "baseline_selected_fold_0": {
+        "path": "data/upstream/fold_0/selected_parameters.json",
+        "sha256": "ba5b8e0794b1e1e7bd3c569251568d7dd2ce5a231ae5672833cda3ff160d1742"
+      },
+      "baseline_pool_fold_0": {
+        "path": "data/upstream/fold_0/pool_indices.json",
+        "sha256": "5059d482a4eb7b9839fd927a875b78e4ef006dc43d683a8e6a71b8ac970898c4"
+      },
+      "upstream_fold_1": {
+        "path": "data/upstream/fold_1/upstream_predictions.npz",
+        "sha256": "8b84bfe888cab70f034257f540bbb54df7c1bc430a01348231ed36ae4915e25d"
+      },
+      "baseline_test_fold_1": {
+        "path": "data/upstream/fold_1/test_paths.npz",
+        "sha256": "32e26991a1ccf236e459c293415ac2e3e649b9ae65c467e628dd3b97e6a7d5dc"
+      },
+      "baseline_selected_fold_1": {
+        "path": "data/upstream/fold_1/selected_parameters.json",
+        "sha256": "bef2d8a1e079d926340fe18e67b164b13202a79ff01c08e156ad40bde2a695e8"
+      },
+      "baseline_pool_fold_1": {
+        "path": "data/upstream/fold_1/pool_indices.json",
+        "sha256": "2975a323067ee08ed0548c03a00fa407ba1ba86e4acb744fea66137bf0c0a449"
+      },
+      "upstream_fold_2": {
+        "path": "data/upstream/fold_2/upstream_predictions.npz",
+        "sha256": "e0567b35b15c61166d1928244dfd08266b249a65a189e03404b2caa2b0dc75f7"
+      },
+      "baseline_test_fold_2": {
+        "path": "data/upstream/fold_2/test_paths.npz",
+        "sha256": "1ee33d212df8cf91690c6c9af48e789e8e182579ed38a91ea9108d37e54de1e7"
+      },
+      "baseline_selected_fold_2": {
+        "path": "data/upstream/fold_2/selected_parameters.json",
+        "sha256": "715666be85cd14e5ea455e5718a666d8d945b4ad390792e3ff1de74e2a16b322"
+      },
+      "baseline_pool_fold_2": {
+        "path": "data/upstream/fold_2/pool_indices.json",
+        "sha256": "c1741105c8f85cea2fc6c7c4804e94825628519db48188f7ed5f658680127ccd"
+      },
+      "upstream_fold_3": {
+        "path": "data/upstream/fold_3/upstream_predictions.npz",
+        "sha256": "ff3766259cfb6d6314435e4a6a9533e33aecee196e13c42fe5a6ea2070812b1c"
+      },
+      "baseline_test_fold_3": {
+        "path": "data/upstream/fold_3/test_paths.npz",
+        "sha256": "b0ebd56218b58d842a22775d60f7a856997dfe90579384447d78d6b2e1a33295"
+      },
+      "baseline_selected_fold_3": {
+        "path": "data/upstream/fold_3/selected_parameters.json",
+        "sha256": "81421191ad64b7402a6d2f80d1f720d5fea50158332c6c790192dad127a57845"
+      },
+      "baseline_pool_fold_3": {
+        "path": "data/upstream/fold_3/pool_indices.json",
+        "sha256": "48c1e641c94e05aa1d00d4b790bc8f6f0f2ad680f6be9587a8591246a43f6168"
+      },
+      "upstream_fold_4": {
+        "path": "data/upstream/fold_4/upstream_predictions.npz",
+        "sha256": "26c76f5cc3d85c4ab9bfd2dcf182a825666c39549317487beede25e3479169a2"
+      },
+      "baseline_test_fold_4": {
+        "path": "data/upstream/fold_4/test_paths.npz",
+        "sha256": "00b140f9c1cb1bb398cfe77b76c6cc7f59fb28288ca9bc5f3cf7dbd713690b7e"
+      },
+      "baseline_selected_fold_4": {
+        "path": "data/upstream/fold_4/selected_parameters.json",
+        "sha256": "7d42ab1f0fabadb30f373a9c059c7fd4836f7b48b9552f4e3029dcaa030686a8"
+      },
+      "baseline_pool_fold_4": {
+        "path": "data/upstream/fold_4/pool_indices.json",
+        "sha256": "c08ebde2a09107c41e9bd5e3ed11b78b6f4be5550d641cae970c224ef138d065"
+      }
+    },
+    "upstream_path": "data/upstream",
+    "upstream_condition": "nested_source_revocable_v2"
+  },
+  "sampling": {
+    "outer_folds": 5,
+    "unit": "original clip; six orders travel together",
+    "orders": [
+      "TAV",
+      "TVA",
+      "ATV",
+      "AVT",
+      "VTA",
+      "VAT"
+    ],
+    "all_original_splits": "train+valid+test; retrospective new grouped validation",
+    "inner_rule": "SHA256(amac-inner-v1:<fold>:<group>) first 8 hex modulo 100: <70 fit, <85 early stop, else selection",
+    "group_definition": "clip ID prefix before $_$"
+  },
+  "preprocessing": {
+    "pooling": "sequence mean and population standard deviation for T,A,V, matching frozen historical source",
+    "raw_nonfinite_fill": 0,
+    "raw_clip": [
+      -10000,
+      10000
+    ],
+    "scaling": "StandardScaler on fitting pool only",
+    "standardized_clip": [
+      -20,
+      20
+    ],
+    "dtype": "pooled/events float32; Ridge float64; threshold comparisons float64",
+    "state_boundaries": [
+      -0.1,
+      0.1
+    ],
+    "active_indices": "block-dependent; exact lists in ablation.blocks",
+    "history_and_quality": "zeroed; no future values in estimator inputs"
+  },
+  "models": {
+    "upstream": {
+      "type": "Ridge",
+      "alpha": 10,
+      "solver": "lsqr",
+      "tol": 0.0001,
+      "fit_intercept": false,
+      "center_labels": true,
+      "fit_groups_only": true,
+      "oof_group_folds": 5
+    },
+    "H0": {
+      "architecture": [
+        25,
+        64,
+        32,
+        2
+      ],
+      "activation": "ReLU",
+      "dropout": 0.1,
+      "targets": "duplicated current correctness",
+      "score": "sigmoid output 0"
+    },
+    "LR": {
+      "features": "block-dependent; exact active indices fixed in ablation.blocks",
+      "C": 1,
+      "penalty": "l2",
+      "solver": "lbfgs",
+      "max_iter": 2000,
+      "tol": 0.0001,
+      "random_state": 0
+    }
+  },
+  "prompts": {
+    "status": "not-applicable",
+    "reason": "本地特征分类及状态机验证，不调用生成或检索模型"
+  },
+  "training": {
+    "epochs": 80,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "loss": "mean BCEWithLogits over two duplicated targets",
+    "early_stop_pool": "separate source groups, never used for upstream fitting or threshold selection",
+    "patience": 10,
+    "minimum_improvement": 1e-06
+  },
+  "retrieval": {
+    "status": "not-applicable",
+    "reason": "本地特征分类及状态机验证，不调用生成或检索模型"
+  },
+  "generation": {
+    "status": "not-applicable",
+    "reason": "本地特征分类及状态机验证，不调用生成或检索模型"
+  },
+  "evaluation": {
+    "primary": "H0_prediction-H0_full E",
+    "threshold_grid": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5,
+      0.51,
+      0.52,
+      0.53,
+      0.54,
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.61,
+      0.62,
+      0.63,
+      0.64,
+      0.65,
+      0.66,
+      0.67,
+      0.68,
+      0.69,
+      0.7,
+      0.71,
+      0.72,
+      0.73,
+      0.74,
+      0.75,
+      0.76,
+      0.77,
+      0.78,
+      0.79,
+      0.8,
+      0.81,
+      0.82,
+      0.83,
+      0.84,
+      0.85,
+      0.86,
+      0.87,
+      0.88,
+      0.89,
+      0.9,
+      0.91,
+      0.92,
+      0.93,
+      0.94,
+      0.95,
+      0.96,
+      0.97,
+      0.98,
+      0.99,
+      1.0
+    ],
+    "margin_grid": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "valid_candidates": "threshold+margin<=1",
+    "coverage": "C2 >= .90 on selection pool",
+    "utility": "E+.25*R+.05*(Tf-1)",
+    "selection_order": [
+      "U",
+      "abs(C2-.90)",
+      "E",
+      "R",
+      "-threshold",
+      "margin"
+    ],
+    "eco_final_ties": [
+      "clusters",
+      "alpha",
+      "beta"
+    ],
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 20261028,
+    "resampling": "source group; same draw across methods and seeds; all clips and orders retained",
+    "inference_scope": "One prespecified primary E contrast, remaining 8 contrasts and all other metrics nominal/descriptive, no multiplicity-adjusted secondary claims.",
+    "matched_exposure_rule": "If any C1,C2,Cs mean difference >.02, report policy tradeoff without claiming matched exposure",
+    "zero_denominators": "E/Ro null; reject zero-commit selection candidates",
+    "primary_contrast": "H0_prediction-H0_full",
+    "contrasts": [
+      [
+        "H0_prediction",
+        "H0_full"
+      ],
+      [
+        "H0_prediction_stage",
+        "H0_full"
+      ],
+      [
+        "H0_availability",
+        "H0_full"
+      ],
+      [
+        "H0_full_zero_margin",
+        "H0_full"
+      ],
+      [
+        "LR_prediction",
+        "LR_full"
+      ],
+      [
+        "LR_prediction_stage",
+        "LR_full"
+      ],
+      [
+        "LR_availability",
+        "LR_full"
+      ],
+      [
+        "LR_full_zero_margin",
+        "LR_full"
+      ],
+      [
+        "LR_full",
+        "H0_full"
+      ]
+    ],
+    "calibration_bins": 10,
+    "logloss_clip": 1e-07,
+    "matched_exposure_tolerance": 0.02,
+    "probability_target": "Binary current-candidate correctness on ALL stage1+stage2 events, including events withheld by the commitment policy; never retained-state correctness.",
+    "probability_aggregation": "Compute each H0 member separately, mean/std proper scores over five member models; no ensemble score and no independent-replication claim.",
+    "calibration_bin_convention": "Cast probabilities float64 then min(floor(p*10),9); bins [b/10,(b+1)/10), last includes1.0; empty-bin means null.",
+    "probability_metrics": [
+      "Brier mean squared error",
+      "binary negative log-likelihood using p clipped [1e-7,1-1e-7]",
+      "ECE10 = sum_b n_b/n * abs(mean(p)_b-mean(target)_b)"
+    ],
+    "zero_margin_selection": "same grid/utility and C2 constraint, margin fixed0; scientific setting frozen before test",
+    "calibration_mapping": "None fitted; raw-score diagnostics only, no promise of calibrated probabilities"
+  },
+  "randomness": {
+    "h0_seeds": [
+      1,
+      12,
+      123,
+      1234,
+      12345
+    ],
+    "torch_deterministic_algorithms": true,
+    "outer_folds": "deterministic sklearn GroupKFold",
+    "numpy_training_permutation": "default_rng seeded by H0 seed",
+    "bootstrap_seed": 20261028
+  },
+  "caches": {
+    "upstream_identity": "Complete validated nested v2 input/source/parameter identity plus each fold cached upstream prediction SHA; all four pools reconstructed without refitting upstream.",
+    "fitting": "Every ablated H0/LR fitted anew on the SAME fitting pool; all comparisons retain original early-stop/selection/test separation.",
+    "invalidation": "Any block/source/input/fitting change requires a new run ID; output absent and no resume."
+  },
+  "environment": {
+    "python": "3.9.6",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "logical_cores": 10,
+    "packages": {
+      "numpy": "2.0.2",
+      "scipy": "1.13.1",
+      "scikit-learn": "1.6.1",
+      "torch": "2.8.0",
+      "pandas": "2.3.3"
+    },
+    "numeric_threads": 1,
+    "external_network_during_formal_run": false
+  },
+  "resources": {
+    "max_wall_seconds": 1800,
+    "max_workers": 1,
+    "max_process_rss_bytes": 8589934592,
+    "extra_disk_ceiling_bytes": 10737418240
+  },
+  "cost_limits": {
+    "external_api_usd": 0,
+    "external_api_tokens": 0,
+    "cloud_rental_usd": 0,
+    "source": "inherited frozen primary protocol; user requested local supplementary reruns"
+  },
+  "gates": {
+    "validity": [
+      "all frozen hashes match",
+      "four pool source groups disjoint",
+      "input blocks and fitting-only scalers match independent construction",
+      "all selected parameters independently optimal on selection pool",
+      "full-block exact baseline fidelity",
+      "all clips six orders once",
+      "all metrics/proper scores/bootstrap independently agree",
+      "finite scores and no future information"
+    ],
+    "performance": "Primary positive estimate and CI exclude0 may support a selected-policy benefit only if coverage differences are disclosed. Null/negative results are valid and must be retained. No retuning.",
+    "stop_conditions": "USD0 model API/cloud, 1800-second wall and 8GiB RSS ceilings; preserve failures."
+  },
+  "unknowns": [],
+  "ablation": {
+    "blocks": {
+      "full": [
+        0,
+        1,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "prediction": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "prediction_stage": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "availability": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "layout": "25 coordinates; omitted values zeroed BEFORE fitting StandardScaler; model architecture fixed",
+    "alias_rule": "Prediction block includes raw signed prediction, absolute value and state one-hot; remove them together when withholding prediction information. Stage is derivable from mask count, so prediction-only removes both.",
+    "full_zero_margin": "Reuse full-block scores with delta fixed zero; reselect threshold on same inner selection pool, no refit",
+    "primary_method": "H0",
+    "full_fidelity": "Full H0/LR scores, selected parameters and commitments must match validated nested baseline exactly",
+    "interpretation": "Incremental value of explicit input blocks for selected policies; the frozen subset-specific prediction can implicitly encode modality information even in the prediction-only block."
+  }
+}

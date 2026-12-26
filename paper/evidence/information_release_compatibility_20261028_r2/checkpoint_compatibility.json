@@ -1,0 +1,211 @@
+{
+  "schema": "amac-information-mask-release-compatibility-v1",
+  "status": "passed",
+  "source_run": "information_blocks_v1",
+  "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+  "legacy_weight_hashes_unchanged": 8,
+  "loader_source_sha256": "8ade052958fd81e096b024b3bcb90a7a73972a21d807247caee1cd397b11938a",
+  "feature_source_sha256": "7e093cf2a8b6724c112c0dd0da9c1de404a6fc15d7069d1d9f11fe7a336aaf68",
+  "fixture_sha256": "7c7202cffed8a2cb43fa0895f50f60ad63582a8516fc99c91195f48426ce82a0",
+  "score_tolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "input_mask_indices_semantics": "Retained coordinates, masked to zero elsewhere before scaling",
+  "checks": [
+    {
+      "fold": 0,
+      "feature_block": "full",
+      "checkpoint": "chsimsv2_nested_fold0_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": false
+    },
+    {
+      "fold": 0,
+      "feature_block": "prediction",
+      "checkpoint": "chsimsv2_information_prediction_fold0_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 0,
+      "feature_block": "prediction_stage",
+      "checkpoint": "chsimsv2_information_prediction_stage_fold0_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 0,
+      "feature_block": "availability",
+      "checkpoint": "chsimsv2_information_availability_fold0_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 0.0,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 1,
+      "feature_block": "full",
+      "checkpoint": "chsimsv2_nested_fold1_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": false
+    },
+    {
+      "fold": 1,
+      "feature_block": "prediction",
+      "checkpoint": "chsimsv2_information_prediction_fold1_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 1,
+      "feature_block": "prediction_stage",
+      "checkpoint": "chsimsv2_information_prediction_stage_fold1_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 1,
+      "feature_block": "availability",
+      "checkpoint": "chsimsv2_information_availability_fold1_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 0.0,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 2,
+      "feature_block": "full",
+      "checkpoint": "chsimsv2_nested_fold2_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": false
+    },
+    {
+      "fold": 2,
+      "feature_block": "prediction",
+      "checkpoint": "chsimsv2_information_prediction_fold2_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 2,
+      "feature_block": "prediction_stage",
+      "checkpoint": "chsimsv2_information_prediction_stage_fold2_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 2,
+      "feature_block": "availability",
+      "checkpoint": "chsimsv2_information_availability_fold2_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 0.0,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 3,
+      "feature_block": "full",
+      "checkpoint": "chsimsv2_nested_fold3_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.7881393432617188e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": false
+    },
+    {
+      "fold": 3,
+      "feature_block": "prediction",
+      "checkpoint": "chsimsv2_information_prediction_fold3_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 3,
+      "feature_block": "prediction_stage",
+      "checkpoint": "chsimsv2_information_prediction_stage_fold3_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 1.7881393432617188e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 3,
+      "feature_block": "availability",
+      "checkpoint": "chsimsv2_information_availability_fold3_correctness.pt",
+      "prefix_scores": 52800,
+      "max_abs_score_difference": 0.0,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 4,
+      "feature_block": "full",
+      "checkpoint": "chsimsv2_nested_fold4_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.7881393432617188e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": false
+    },
+    {
+      "fold": 4,
+      "feature_block": "prediction",
+      "checkpoint": "chsimsv2_information_prediction_fold4_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 4,
+      "feature_block": "prediction_stage",
+      "checkpoint": "chsimsv2_information_prediction_stage_fold4_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 1.1920928955078125e-07,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    },
+    {
+      "fold": 4,
+      "feature_block": "availability",
+      "checkpoint": "chsimsv2_information_availability_fold4_correctness.pt",
+      "prefix_scores": 52860,
+      "max_abs_score_difference": 0.0,
+      "commitment_state_mismatches": 0,
+      "automatic_mask_enforced": true
+    }
+  ],
+  "prefix_scores_checked": 1056720,
+  "seed_path_traces_checked": 528360,
+  "additional_full_zero_margin_seed_paths_checked": 132090,
+  "max_abs_score_difference": 1.7881393432617188e-07,
+  "commitment_state_mismatches": 0,
+  "omitted_coordinate_perturbation_max_effect": 0.0,
+  "caller_inputs_unchanged": true,
+  "warning_handling": {
+    "policy": "No warning filters or suppression were applied by this verification script; stdout and stderr captured together",
+    "captured_log": "integrated_checkpoint_verification.log",
+    "captured_log_sha256": "3898c57ab3eb988eecf2a09230cb4179c93cf9e8179ae6d2926c7e323e01c095",
+    "warning_lines": [],
+    "scope": "This verification only. Historical NumPy matmul warnings remain in original experiment logs and are not reclassified here."
+  }
+}

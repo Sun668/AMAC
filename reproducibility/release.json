@@ -1,0 +1,31 @@
+{
+  "release_id": "amac-access-20261028-r2",
+  "source_files": {
+    ".gitignore": "f411fa2b2b136f5536ad46895a5bf587e73b2e42565d98b158acd404197419d9",
+    "README.md": "4c78e0ed56f373b9f123cbe1bb8b9ac16fbf6291a04de750b02908e40dec3459",
+    "protocols/current_go_nested_replay_v1.json": "bf5002d84a30d1ff14d3311f02397aa0a99d7bd7aafedd64ebb72ed25cd67254",
+    "protocols/governance.json": "a905d4c4b09d069eec76049a8f5856faace0d372514391a0d90377a8468a9bd7",
+    "protocols/information_blocks_v1.json": "730ed707cc607d7e16b389f332716676d4a252fbb5a41a56d78d8d7eca886391",
+    "protocols/nested_source_positive_cost_v1.json": "422ca906fed04509ff25729857fdd5791fdbeee09863e0ff71a88dd1f0002192",
+    "protocols/nested_source_revocable_v2.json": "988a593812560219857b45ef623ded0b015b0ebb97d64f95aabf10611182e700",
+    "provenance.json": "cc4054b77d4941e396fbeba8771761c8db17f3cd2cca2d41389fb868840e6b21",
+    "reproduce.py": "bf81f7260c6997559caffbb7bfa10f5eda962fc174eea3c868f49e6d2bf0e664",
+    "requirements-lock.txt": "8b2169c6c17835729b3910202d1aba2144f6a2402855306b41633d61183dc9ba",
+    "scripts/common.py": "910b5549492831ddb1aba916e18257f2b2b7e0e094ac08e8520464460c19a367",
+    "scripts/eco_adapter.py": "8e9421ef283699d0c8ea5b4636cc0e94a6a692435be0074d2dbbc9f516b4cb8d",
+    "scripts/formal.py": "2efbc2d7ba62897785508199489bbc273de033a0af52395a1471654738fc2ed3",
+    "scripts/legacy_base.py": "1eba8fe2dcd2b72776e1a430a29ce71b4aef4ffa8bc0a8b6e1d084af797cbf3a",
+    "scripts/prepare_data.py": "7ac0ec2953c90302fb584efdc4d42e57263428f6d2b26cff6c497283b5deadac",
+    "scripts/prepare_go_input.py": "9b534ef98bb4d394ea8c97afd73834acd3e07ff1bf6ff50e29b58509cb36431f",
+    "scripts/run_ablation.py": "aee259428a6f57841e5107d8e0e67529ccedd4f425c09bb504e69b2d7256a696",
+    "scripts/run_go_replay.py": "9549307daa149a894a9fc2f7c8485302ce69d1c2b0012febb892e0f7baf00826",
+    "scripts/run_nested.py": "3d5850eedc3793f97fce3432a267e79ce14ac3ddb4dd70d384e7f42c12a3e62a",
+    "scripts/validate.py": "a25ab62a98b7c945401c82938178d08da177e9fe297d025b8f695cc920e8ff1c",
+    "scripts/validate_ablation.py": "02a19388f5764109b07d1ecbe98ee14e57f5cdaf8223527dc422b083f218929b",
+    "scripts/validate_go_replay.py": "78f0dcfee613f1ed24217e17f4ee2dd3983bf5ca9cd754d7fe5385e02f4fae31",
+    "scripts/validate_nested.py": "4505b69f07b7c126d119926be14e8b76bd99ad0e07e5f35f45a3d73220bb091d",
+    "vendor/rev-economy/Economy_K_REV.py": "e4973123fee3dc3d35ee259928a2063f81218c4594c7c391f5a0df1228e2dcb9",
+    "vendor/rev-economy/LICENSE": "e515a69484fd494cc0442a30ea630f43650a1f8b42a5f8db2131a675df12cd20",
+    "vendor/rev-economy/source_manifest.json": "04e116fb7483fd9c4430755592cd3133567ed1643395ca08ac33830cf82a6ae4"
+  }
+}

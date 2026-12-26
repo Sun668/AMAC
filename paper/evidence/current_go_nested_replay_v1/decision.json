@@ -1,0 +1,6 @@
+{
+  "status": "completed_valid",
+  "valid_result": true,
+  "parameter_snapshot_sha256": "b3723d96c844ec6450254cecccb817bbf2fa63f88f4c470da65dc4542ca2b8e0",
+  "scope": "Current release verified on newly reconstructed source-group-out-of-fold LR trajectories; not an exact replay of historical JSONL."
+}

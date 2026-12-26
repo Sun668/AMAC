@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+  "errors": [],
+  "checks": {
+    "source_input_output_hashes": true,
+    "all_four_pools_group_disjoint": true,
+    "all_clips_six_orders_once": true,
+    "independent_visible_features_and_targets": true,
+    "excluded_information_zero_before_scaling": true,
+    "fit_only_scaler_identity": true,
+    "independent_saved_model_inference": true,
+    "independent_exhaustive_selection": true,
+    "independent_contract_metrics": true,
+    "candidate_probability_diagnostics": true,
+    "independent_source_group_bootstrap": true,
+    "full_condition_bit_identical_to_source": true,
+    "forced_terminal_identity": true
+  },
+  "feature_pool_checks": 80,
+  "parameter_optimum_checks": 150,
+  "model_score_checks": 240,
+  "paths": 26418,
+  "groups": 145,
+  "scope": "回顾性固定上游预测的信息块策略消融及候选正确性诊断；负结果有效，不提供因果归因或概率校准保证"
+}

@@ -1,0 +1,26 @@
+{
+  "code": 0,
+  "message": "公开导出入口核对通过",
+  "status": "passed",
+  "source_run": "release_ablation_r2",
+  "parameter_snapshot_sha256": "fec48700491c3ef3bf74708ee3ce64ed5c9f28e0649405cdcf1b2b9c294596f2",
+  "counts": {
+    "checkpoints": 15,
+    "members": 75,
+    "tensors": 450,
+    "scaler_vectors": 150,
+    "scaler_values": 3750,
+    "fixture_scores": 1500,
+    "raw_test_scores": 150
+  },
+  "member_tensors_and_scalers_exact_to_published": true,
+  "fixture_and_raw_predictions_exact_to_published": true,
+  "max_abs_score_difference_to_training_fixture": 5.960464477539063e-08,
+  "max_abs_score_difference_to_formal_test_scores": 5.960464477539063e-08,
+  "input_condition_unchanged": true,
+  "existing_weights_unchanged": true,
+  "localized_failure_checks": 3,
+  "exporter_sha256": "0966e8416d2bfe87a436b89582d2135e4b4dcf57d06254c77d63948388d20118",
+  "export_manifest_sha256": "654cc8d30c9c5ca902793c6810c665558b3d143383fb793a853cb8ff01678e97",
+  "scope": "Exporter reproduction compatibility, no new scientific metric-bearing run; serialized archive hashes may differ with source-run provenance."
+}

@@ -1,0 +1,8 @@
+{
+  "status": "completed_valid",
+  "valid_result": true,
+  "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+  "primary_full_benefit_observed": false,
+  "negative_result_is_valid": true,
+  "scope": "回顾性固定上游预测的信息块策略消融及候选正确性诊断；负结果有效，不提供因果归因或概率校准保证"
+}

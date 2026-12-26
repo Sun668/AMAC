@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "parameter_snapshot_sha256": "31d0964ff43a1a16a9cd2fd8348aeb4d718cf06c95e940053c7dd5ba74f1bc54",
+  "checks": {
+    "source_and_artifact_hashes": true,
+    "all_four_pools_group_disjoint": true,
+    "all_clips_six_orders_once": true,
+    "upstream_predictions_shared": true,
+    "independent_policy_metrics": true,
+    "full_author_adapter_equivalence": true,
+    "independent_group_bootstrap": true,
+    "forced_terminal_identity": true
+  },
+  "author_reference_paths_checked": 26418,
+  "errors": []
+}

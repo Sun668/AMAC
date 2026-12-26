@@ -1,0 +1,233 @@
+{
+  "code": 0,
+  "message": "四项便携复现的数组、参数、科学结果与回放均通过独立一致性核对",
+  "status": "passed",
+  "release_id": "amac-access-20261028-r2",
+  "conditions": {
+    "release_nested_r2": {
+      "original_condition": "nested_source_revocable_v2",
+      "parameter_snapshot_sha256": "cec2d780907f8a1e0289e54e792171813c9f327c53f1b8efa84acef72e58319f",
+      "validator": "passed",
+      "valid_result": true,
+      "source_files_verified": 30,
+      "original_artifact_closure_counts": {
+        "manifest.json": 37,
+        "snapshot_manifest.json": 43
+      },
+      "fresh_artifact_closure_counts": {
+        "manifest.json": 37,
+        "snapshot_manifest.json": 43
+      },
+      "scientific_result_fields_identical": 239,
+      "validator_fields_identical": 10,
+      "decision_fields_identical": 5,
+      "scientific_protocol_fields_identical": 276,
+      "parameter_provenance_fields_excluded": [
+        "source",
+        "run_id",
+        "created_at",
+        "reproduction_of"
+      ],
+      "npz_files_identical": 10,
+      "array_fields_identical": 205,
+      "non_object_array_fields_bit_identical": 205,
+      "object_array_fields_element_identical": 0,
+      "array_elements_compared": 1342925,
+      "npz_array_counts": {
+        "fold_0/test_paths.npz": 13,
+        "fold_0/upstream_predictions.npz": 28,
+        "fold_1/test_paths.npz": 13,
+        "fold_1/upstream_predictions.npz": 28,
+        "fold_2/test_paths.npz": 13,
+        "fold_2/upstream_predictions.npz": 28,
+        "fold_3/test_paths.npz": 13,
+        "fold_3/upstream_predictions.npz": 28,
+        "fold_4/test_paths.npz": 13,
+        "fold_4/upstream_predictions.npz": 28
+      },
+      "selected_parameter_files_identical": 5,
+      "selected_parameter_fields_identical": 735,
+      "pool_and_feature_identity_files_identical": 5,
+      "pool_and_feature_identity_fields_identical": 22745
+    },
+    "release_positive_r2": {
+      "original_condition": "nested_source_positive_cost_v1",
+      "parameter_snapshot_sha256": "528ca7cdf800a2eebc2df92be40b01376188c63dea9e100525757c7807e096ec",
+      "validator": "passed",
+      "valid_result": true,
+      "source_files_verified": 30,
+      "original_artifact_closure_counts": {
+        "manifest.json": 37,
+        "snapshot_manifest.json": 43
+      },
+      "fresh_artifact_closure_counts": {
+        "manifest.json": 37,
+        "snapshot_manifest.json": 43
+      },
+      "scientific_result_fields_identical": 239,
+      "validator_fields_identical": 10,
+      "decision_fields_identical": 5,
+      "scientific_protocol_fields_identical": 276,
+      "parameter_provenance_fields_excluded": [
+        "source",
+        "run_id",
+        "created_at",
+        "reproduction_of"
+      ],
+      "npz_files_identical": 10,
+      "array_fields_identical": 205,
+      "non_object_array_fields_bit_identical": 205,
+      "object_array_fields_element_identical": 0,
+      "array_elements_compared": 1342925,
+      "npz_array_counts": {
+        "fold_0/test_paths.npz": 13,
+        "fold_0/upstream_predictions.npz": 28,
+        "fold_1/test_paths.npz": 13,
+        "fold_1/upstream_predictions.npz": 28,
+        "fold_2/test_paths.npz": 13,
+        "fold_2/upstream_predictions.npz": 28,
+        "fold_3/test_paths.npz": 13,
+        "fold_3/upstream_predictions.npz": 28,
+        "fold_4/test_paths.npz": 13,
+        "fold_4/upstream_predictions.npz": 28
+      },
+      "selected_parameter_files_identical": 5,
+      "selected_parameter_fields_identical": 735,
+      "pool_and_feature_identity_files_identical": 5,
+      "pool_and_feature_identity_fields_identical": 22745
+    },
+    "release_replay_r2": {
+      "original_condition": "current_go_nested_replay_v1",
+      "parameter_snapshot_sha256": "9aaf0fffd88b37c29cb4e308dc74cbd1e80fedf683ca2b2bae0a37669e323f7a",
+      "validator": "passed",
+      "valid_result": true,
+      "source_files_verified": 30,
+      "original_artifact_closure_counts": {
+        "manifest.json": 5,
+        "snapshot_manifest.json": 11
+      },
+      "fresh_artifact_closure_counts": {
+        "manifest.json": 5,
+        "snapshot_manifest.json": 11
+      },
+      "scientific_result_fields_identical": 7,
+      "validator_fields_identical": 12,
+      "decision_fields_identical": 3,
+      "scientific_protocol_fields_identical": 105,
+      "parameter_provenance_fields_excluded": [
+        "source",
+        "run_id",
+        "created_at",
+        "reproduction_of",
+        "environment/go_version",
+        "models/binary_sha256",
+        "dataset/upstream_snapshot_sha256",
+        "dataset/artifacts/replay_manifest/sha256",
+        "dataset/artifacts/upstream_validation/sha256",
+        "dataset/artifacts/upstream_validation/path"
+      ],
+      "npz_files_identical": 0,
+      "array_fields_identical": 0,
+      "non_object_array_fields_bit_identical": 0,
+      "object_array_fields_element_identical": 0,
+      "array_elements_compared": 0,
+      "npz_array_counts": {},
+      "selected_parameter_files_identical": 0,
+      "selected_parameter_fields_identical": 0,
+      "pool_and_feature_identity_files_identical": 0,
+      "pool_and_feature_identity_fields_identical": 0,
+      "sessions": 26418,
+      "observations": 79254,
+      "replay_records_identical": 26418,
+      "replay_state_fields_identical": 158508,
+      "replay_action_fields_identical": 79254,
+      "replay_decision_scalar_fields_identical": 475524,
+      "replay_record_scalar_fields_identical": 713286,
+      "state_mismatches": 0,
+      "action_mismatches": 0,
+      "action_counts": {
+        "COMMIT": 26418,
+        "HOLD": 35869,
+        "WAIT": 10136,
+        "REVISE": 6831
+      },
+      "go_jsonl_sha256": "31fb7cf797f3c0773cda4b7b0d29a60fd2ba2d6ccf6608ae3841473a54244374",
+      "go_jsonl_bytes_identical": true
+    },
+    "release_ablation_r2": {
+      "original_condition": "information_blocks_v1",
+      "parameter_snapshot_sha256": "fec48700491c3ef3bf74708ee3ce64ed5c9f28e0649405cdcf1b2b9c294596f2",
+      "validator": "passed",
+      "valid_result": true,
+      "source_files_verified": 30,
+      "original_artifact_closure_counts": {
+        "manifest.json": 77,
+        "snapshot_manifest.json": 83
+      },
+      "fresh_artifact_closure_counts": {
+        "manifest.json": 77,
+        "snapshot_manifest.json": 83
+      },
+      "scientific_result_fields_identical": 5016,
+      "validator_fields_identical": 20,
+      "decision_fields_identical": 5,
+      "scientific_protocol_fields_identical": 353,
+      "parameter_provenance_fields_excluded": [
+        "source",
+        "run_id",
+        "created_at",
+        "reproduction_of",
+        "dataset/upstream_parameter_snapshot_sha256",
+        "dataset/artifacts/upstream_validator/sha256",
+        "dataset/artifacts/upstream_parameters/sha256",
+        "dataset/artifacts/upstream_decision/sha256"
+      ],
+      "npz_files_identical": 15,
+      "array_fields_identical": 275,
+      "non_object_array_fields_bit_identical": 275,
+      "object_array_fields_element_identical": 0,
+      "array_elements_compared": 6005308,
+      "npz_array_counts": {
+        "fold_0/pool_scores.npz": 16,
+        "fold_0/scalers.npz": 16,
+        "fold_0/test_paths.npz": 23,
+        "fold_1/pool_scores.npz": 16,
+        "fold_1/scalers.npz": 16,
+        "fold_1/test_paths.npz": 23,
+        "fold_2/pool_scores.npz": 16,
+        "fold_2/scalers.npz": 16,
+        "fold_2/test_paths.npz": 23,
+        "fold_3/pool_scores.npz": 16,
+        "fold_3/scalers.npz": 16,
+        "fold_3/test_paths.npz": 23,
+        "fold_4/pool_scores.npz": 16,
+        "fold_4/scalers.npz": 16,
+        "fold_4/test_paths.npz": 23
+      },
+      "selected_parameter_files_identical": 5,
+      "selected_parameter_fields_identical": 2750,
+      "pool_and_feature_identity_files_identical": 10,
+      "pool_and_feature_identity_fields_identical": 23265,
+      "primary_full_benefit_observed": false,
+      "negative_result_preserved": true
+    }
+  },
+  "comparison_protocol": {
+    "array_comparison": "All NPZ filenames, member names, shapes and dtypes must agree. Non-object arrays require exact C-order byte identity; known local object arrays require exact element identity.",
+    "object_loading": "allow_pickle is enabled only for the two known local frozen/reproduction output trees; no external file is loaded.",
+    "scientific_field_count": "Recursive count of scalar JSON leaves, including null and strings, after removal of the explicitly listed provenance/runtime fields. Empty containers contribute zero.",
+    "result_metadata_excluded": [
+      "run_id",
+      "parameter_snapshot_sha256",
+      "elapsed_seconds",
+      "peak_rss_bytes"
+    ],
+    "validator_and_decision_metadata_excluded": [
+      "parameter_snapshot_sha256"
+    ],
+    "scope": "Reproduction compatibility of the curated release; not additional independent scientific replication."
+  },
+  "external_api_usd": 0,
+  "copied_json_files": 20,
+  "portable_release_manifest_sha256": "1fd877ed3edb386958e6edabe9b6e4981dcc1a73e44107f7843dc91e59d6f094"
+}

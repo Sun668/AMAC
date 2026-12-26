@@ -1,0 +1,55 @@
+{
+  "release_id": "amac-access-20261028-r2",
+  "purpose": "Minimal reproduction of four supplementary conditions; exploratory workflows excluded",
+  "unchanged_files": {
+    "scripts/prepare_data.py": "7ac0ec2953c90302fb584efdc4d42e57263428f6d2b26cff6c497283b5deadac",
+    "scripts/eco_adapter.py": "8e9421ef283699d0c8ea5b4636cc0e94a6a692435be0074d2dbbc9f516b4cb8d",
+    "scripts/run_nested.py": "3d5850eedc3793f97fce3432a267e79ce14ac3ddb4dd70d384e7f42c12a3e62a",
+    "scripts/validate_nested.py": "4505b69f07b7c126d119926be14e8b76bd99ad0e07e5f35f45a3d73220bb091d",
+    "scripts/prepare_go_input.py": "9b534ef98bb4d394ea8c97afd73834acd3e07ff1bf6ff50e29b58509cb36431f",
+    "scripts/run_go_replay.py": "9549307daa149a894a9fc2f7c8485302ce69d1c2b0012febb892e0f7baf00826",
+    "scripts/validate_go_replay.py": "78f0dcfee613f1ed24217e17f4ee2dd3983bf5ca9cd754d7fe5385e02f4fae31",
+    "scripts/run_ablation.py": "aee259428a6f57841e5107d8e0e67529ccedd4f425c09bb504e69b2d7256a696",
+    "scripts/validate_ablation.py": "02a19388f5764109b07d1ecbe98ee14e57f5cdaf8223527dc422b083f218929b"
+  },
+  "extracted_definitions": {
+    "source_group": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "0899459870fef741b681312076094cc0ab1d8b0bbac3bbc9621af575ce81b3bc"
+    },
+    "pool_modality": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "25156acaf733a6821602d33ed5895c5aaad5607f86d06e4293740485da1d4526"
+    },
+    "stable_transform": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "3f667e8978811974dbd1caccb562cf60cb79c919b570cf5224f525f20a3a0994"
+    },
+    "stable_linear_predict": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "24e6f5d3c454d87bf30c144bf5eb6e42076f876044c27db60be17c5045972423"
+    },
+    "build_subset_features": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "397747bae64429301e9123e88b3b0f8a65fe4ba14e925c2b2b7cffde46bc08f7"
+    },
+    "grouped_ridge_predictions": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "e1e3e1fcbe1b08cba2676ed71f5684f7c4e617a151147f325cb96326e0900966"
+    },
+    "DualHeadMLP": {
+      "original_file_sha256": "0d79396d851ac626d0fd892538b56d35cd28af49c7563c455c48f9be258219bd",
+      "segment_sha256": "dc6c1870daf2434be68b5bc6f0840a51bfa6676390d7dfa0b6a419debbc4bfb1"
+    }
+  },
+  "go_source_hashes": {
+    "cmd/replay/main.go": "f8dca2ba69932e62fb0df0236124ff8f3b63e7e5296f342e0ce19f1d956b5927",
+    "go.mod": "70bef7a6d00a84b62fcb0d64e6118f32cb8148231718ee35d8103dd1c503464a",
+    "internal/affectcontract/contract.go": "39252b54a052e03c6b17c41551663ebf7cd8b9a0a484d97c1c6616dc15dfec9e",
+    "internal/approval/approval.go": "91f87a03890ddb3c611be6db8dd1f6c12d8e8eacf923f0053c987556dd3464f0",
+    "internal/schema/schema.go": "5be49a2565f5c66cf837d87f26b69615aa80b2b84099ffbac886e6d77d2fc110",
+    "internal/tools/affect_contract.go": "1de9a8cd8f1d255f046c1b6ad8dd1280ccc7f3cd172d26b21c1b5f348b46ca50"
+  },
+  "dispatch_changes": "formal.py and validate.py add information_ablation dispatch; original condition algorithms remain unchanged.",
+  "ablation_source_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89"
+}

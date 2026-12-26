@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "parameter_snapshot_sha256": "b3723d96c844ec6450254cecccb817bbf2fa63f88f4c470da65dc4542ca2b8e0",
+  "sessions": 26418,
+  "observations": 79254,
+  "clips": 4403,
+  "action_counts": {
+    "COMMIT": 26418,
+    "HOLD": 35869,
+    "WAIT": 10136,
+    "REVISE": 6831
+  },
+  "state_mismatches": 0,
+  "action_mismatches": 0,
+  "final_identity": 1.0,
+  "errors": [],
+  "scope": "Current release verified on newly reconstructed source-group-out-of-fold LR trajectories; not an exact replay of historical JSONL."
+}

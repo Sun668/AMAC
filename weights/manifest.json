@@ -1,0 +1,422 @@
+{
+  "schema": "amac-weight-release-v1",
+  "checkpoints": [
+    {
+      "file": "chsimsv2_correctness_ensemble.pt",
+      "source_run": "chsimsv2_test_v1_recovery",
+      "sha256": "3e0e40c0168990ba8f58ed29e3dae056304a41d09e8a8b6d209076b77cace16a",
+      "contents": "five correctness MLP seeds and feature scalers"
+    },
+    {
+      "file": "chsimsv2_masked_fusion.pt",
+      "source_run": "masked_fusion_test_v1",
+      "sha256": "07fa106d5d7501ff359a772c464e53d5e45b06dd09c39a4f4d941629ae5d29b4",
+      "contents": "masked-fusion backbone, fold metadata, modality scalers, and five correctness MLP seeds"
+    },
+    {
+      "file": "emotiontalk_correctness_ensemble.pt",
+      "source_run": "emotiontalk_external_v1_recovery",
+      "sha256": "9b7ed8bc3205b428b0b3b538f407d15aeea02f1df3844d1b7085f99a0c7ef724",
+      "contents": "five annotation-derived correctness MLP seeds and feature scalers"
+    },
+    {
+      "file": "chsimsv2_nested_fold0_correctness.pt",
+      "source_run": "nested_source_revocable_v2",
+      "sha256": "fa50abcb15f1b1315eecce9dfe074d3941d2b19288e0c18b2406917f2544baf7",
+      "contents": "outer source-prefix fold 0; five independently evaluated correctness seeds and scalers",
+      "source_checkpoint_sha256": "3ece2c1efff09bedc4f7ffec3d9cc7e463ede16429be365927863519e7b9833b"
+    },
+    {
+      "file": "chsimsv2_nested_fold1_correctness.pt",
+      "source_run": "nested_source_revocable_v2",
+      "sha256": "4c10c5d9985e6a2ee506c5ed5ff18b950c365cda060ee0648fdfa27e90b0a101",
+      "contents": "outer source-prefix fold 1; five independently evaluated correctness seeds and scalers",
+      "source_checkpoint_sha256": "4aa97248988dbb99805c90c5ef27c63f50d54a2663b428cf6887cba678c6705c"
+    },
+    {
+      "file": "chsimsv2_nested_fold2_correctness.pt",
+      "source_run": "nested_source_revocable_v2",
+      "sha256": "5cf83be307e8b3c8c3c09e61d6f77dc8eb1362261e733cc221b276bb8452b0fd",
+      "contents": "outer source-prefix fold 2; five independently evaluated correctness seeds and scalers",
+      "source_checkpoint_sha256": "8a1d606f4691d828d2366b417c1944cd739156bdfef93c59573d7aa7ee3ab52c"
+    },
+    {
+      "file": "chsimsv2_nested_fold3_correctness.pt",
+      "source_run": "nested_source_revocable_v2",
+      "sha256": "f026a54ab248c8e714bd0c60aeeaa0cf3324ec4cce09521a218974dc2a4bdfb0",
+      "contents": "outer source-prefix fold 3; five independently evaluated correctness seeds and scalers",
+      "source_checkpoint_sha256": "5317e23906117e22a508cf85595e05049d7ca0b20539181341896cd534f8d145"
+    },
+    {
+      "file": "chsimsv2_nested_fold4_correctness.pt",
+      "source_run": "nested_source_revocable_v2",
+      "sha256": "c9f926c131bd5ed4c9237ab90d35c9155566d23142e5e02631971357da9feee9",
+      "contents": "outer source-prefix fold 4; five independently evaluated correctness seeds and scalers",
+      "source_checkpoint_sha256": "c90e64aaabea0be088305ec965e9f8b988339b014c8f8d245c829b75bf71d057"
+    },
+    {
+      "file": "chsimsv2_information_prediction_fold0_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "bfea61e559f9f118b6d947c4c7da907174ab8e0d505c4e2a704cb07c0bb1b75f",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "08a70fea433819e9f81239ee065cc118c7f59ecc0a87af6565ad8b8c8e338f7f",
+      "feature_block": "prediction",
+      "active_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 0,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_stage_fold0_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "d3a9b37942976c294b740e898b6a18244961e7b5c5f4aaa522ad4e93f5c9e084",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "a40264347cea303427820041bac6463244e8c4568f213c5e707a5ca9c97944fb",
+      "feature_block": "prediction_stage",
+      "active_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 0,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_availability_fold0_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "ac0c72ee116d149dffc49343f65c9d5d88245c751b60aea787918adaf4ebb20e",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "668429e0706c24c2135b116f014e81965a4b7c67a0e684c9b4a62e6a9c17c819",
+      "feature_block": "availability",
+      "active_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "outer_fold": 0,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_fold1_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "8b13e41ae5277d8d6ff98ca13c740494f82f5a2bbd2e40884337ce03089a9d16",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "787b924b6daa36fb2da5ff9a0c64ab1d89c2b8907acaa59d63773882b9f5e720",
+      "feature_block": "prediction",
+      "active_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 1,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_stage_fold1_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "9f96542744860202a8e9373ea1711f07f486446e56b542d47bb606c09ec1c186",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "1d9d438be07aac35a5ef5c49ac5455ea358d46d32093247b142c38b45f8c4f43",
+      "feature_block": "prediction_stage",
+      "active_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 1,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_availability_fold1_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "f7a8ffff15199ec2ed7fbd8f143b41c07b66d930d01e35e9e23ad1daa7c30761",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "3c85635822d9c5c42905d777ce8f340af6244961ddd59e57fe94a22deaeb0259",
+      "feature_block": "availability",
+      "active_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "outer_fold": 1,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_fold2_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "f2eeac37aba5727ce3e3c3954a66964e8080eda59cdb322d58c070609651a3c4",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "2bbdab8014a323e8e542f5cfcbbf04b7ce5d481e239326c33a2db90125b13756",
+      "feature_block": "prediction",
+      "active_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 2,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_stage_fold2_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "a829171e2e17e892ff83d230fee2b01dbfb5cade3d6e3c47f141214e4fd4af9e",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "07a053d45c1a5e59690f307734331dbceaa27196fb2ed57a23418c9df8990234",
+      "feature_block": "prediction_stage",
+      "active_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 2,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_availability_fold2_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "fe1de91e4f8811031580a55126ca881f7d62d70d7b1cf5a76d455f3ec9e9e5bb",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "d1c42f3216dfb6586cbf94cbc3ef862a93d71001ff3fe06cb497250dada563ad",
+      "feature_block": "availability",
+      "active_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "outer_fold": 2,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_fold3_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "0a2b1522bff4736d2c31f4202c82e9f4e773a5ae7e2b5d5708118c0faf230b14",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "50c8d8887ddc2f9da365491e745c4812aac1d3e5a4f8c167b43c383c4824d745",
+      "feature_block": "prediction",
+      "active_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 3,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_stage_fold3_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "9e9b7421819996532e264dea59feebcf96f707bf28eac03c4978ab53b323d714",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "cb4d3570c3fe08db7d903dfabf2df93eac5337ce44c9fc520213b8457f13a564",
+      "feature_block": "prediction_stage",
+      "active_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 3,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_availability_fold3_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "d198aec221d472f8c0df3e08e36cce7fd855436bf0b6979dd00aaaf8968141dd",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "78c235f0f5c662c5d2df474640ca5b5475102e6650987f9eccf2f41d30185596",
+      "feature_block": "availability",
+      "active_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "outer_fold": 3,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_fold4_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "005980e45e9705afaa415f63314796399f23d80b8c04bb59bbb71e02f8a6a719",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "66d76c11ad21bf11516a3efae06e73ad618e5e32cdbb65709ad9b1606c97b9e5",
+      "feature_block": "prediction",
+      "active_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 4,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_prediction_stage_fold4_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "f69288963d7cbb8ed75548dd957fc26fe1e94a2de628d6a87e89840e986dd5dd",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "cc7b59531546888b7a53fdb58e50560746bdbc1a28c973e7579c439dda9eff3d",
+      "feature_block": "prediction_stage",
+      "active_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ],
+      "outer_fold": 4,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        0,
+        1,
+        8,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "file": "chsimsv2_information_availability_fold4_correctness.pt",
+      "source_run": "information_blocks_v1",
+      "sha256": "a951b6d6ec0b23b4834306f84317c19a6f888619b4adab0696ef240b897d79e2",
+      "parameter_snapshot_sha256": "e090c813d319f77ed8bc14707b02167ebffe650abe3c6c4df1cf33db9991fb89",
+      "source_checkpoint_sha256": "b63f76412a3f86d863fd7d456a7349beabbd2a446de07b5ab7b91f2d6bd16dbe",
+      "feature_block": "availability",
+      "active_indices": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "outer_fold": 4,
+      "contents": "Five individually evaluated correctness members and fitted scalers; compatible loader enforces the retained-coordinate mask in architecture.input_mask_indices before scaling",
+      "input_mask_indices": [
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "ridge_checkpoint": null,
+  "ridge_note": "The formal run refits Ridge deterministically from restricted official features and did not serialize a standalone checkpoint.",
+  "nested_ridge_note": "New nested-fold checkpoints are correctness estimators only. Refit the matching fold Ridge upstream from the exact processed data and frozen fold manifest. Evaluate each seed with its own selected parameters; averaging scores is a different policy.",
+  "information_block_note": "Fifteen derived checkpoints retain only architecture.input_mask_indices before scaling. Full and zero-margin controls reuse the five unchanged nested fold checkpoints. See frozen information_blocks_v1; seed policies are evaluated individually."
+}

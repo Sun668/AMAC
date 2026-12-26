@@ -1,0 +1,3 @@
+# Keep released bytes stable across checkouts, including historical CSV endings.
+* -text
+*.pt binary
