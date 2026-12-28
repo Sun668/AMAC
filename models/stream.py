@@ -1,4 +1,4 @@
-"""Single utterance, one new observation at a time, NumPy only."""
+"""Single utterance, one new observation at a time, NumPy with the normal CDF for GELU."""
 
 from pathlib import Path
 import numpy as np
@@ -16,10 +16,16 @@ def advance(w, state, p, ch):
         return np.einsum("...a,ab->...b", x, y, optimize=False)
 
     a = mm(root, w["encoder"][:, ch * k : (ch + 1) * k].T) + w["offset"]
-    r, z, n = np.split(a, 3, axis=-1)
-    ar, az, an = np.split(w["recurrent"], 3, axis=-1)
-    sig = lambda v: 1.0 / (1.0 + np.exp(-v))
-    hidden = (1 - sig(z + az)) * np.tanh(n + sig(r + ar) * an)
+    if "recurrent" in w:
+        # Legacy amac-access-20261228 checkpoints use a zero-state GRU cell.
+        r, z, n = np.split(a, 3, axis=-1)
+        ar, az, an = np.split(w["recurrent"], 3, axis=-1)
+        sig = lambda v: 1.0 / (1.0 + np.exp(-v))
+        hidden = (1 - sig(z + az)) * np.tanh(n + sig(r + ar) * an)
+    else:
+        from scipy.special import ndtr
+
+        hidden = a * ndtr(a)
     base = mm(hidden, w["readout"].T) + w["origin"]
     u = np.log(np.maximum(p, 1e-12))
     odds = u - np.log(np.maximum(1 - p, 1e-12))

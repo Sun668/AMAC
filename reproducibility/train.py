@@ -98,7 +98,15 @@ def fit(q, y, seed, aux_targets):
     torch.manual_seed(seed)
     args = C["architectures"]
     base = args["Pool"]
-    net = Fusion("Pool", base["hidden"], M, K, 0.0)
+    if base["activation"] != "gelu":
+        raise ValueError("The checkpoint protocol requires GELU")
+    # The archived experiment shared its second-stage initialization and dropout
+    # sequence across local architectures. Recreate the reference RNG position.
+    with torch.random.fork_rng(devices=[]):
+        nn.GRUCell(M * K, base["hidden"])
+        nn.Linear(base["hidden"], K)
+        phase_two_rng = torch.get_rng_state()
+    net = LocalPool(M * K, base["hidden"], K)
     prob = torch.tensor(q[..., :K], dtype=torch.float32)
     label = torch.tensor(y, dtype=torch.long)
 
@@ -118,13 +126,13 @@ def fit(q, y, seed, aux_targets):
     w = {
         k: v.detach().clone()
         for k, v in [
-            ("encoder", net.cell.weight_ih),
-            ("offset", net.cell.bias_ih),
-            ("recurrent", net.cell.bias_hh),
+            ("encoder", net.first.weight),
+            ("offset", net.first.bias),
             ("readout", net.head.weight),
             ("origin", net.head.bias),
         ]
     }
+    torch.set_rng_state(phase_two_rng)
     x = features(q)
     v = representation(q)
     dim = x.shape[-1]
@@ -257,7 +265,7 @@ def run(out):
                     not in ("gates", "temperature", "deadline", "labels", "channels")
                 }
             if key.startswith("Pool"):
-                net = Fusion("Pool", w["head.weight"].shape[1], M, K, 0.0).double()
+                net = LocalPool(M * K, w["head.weight"].shape[1], K).double()
                 net.load_state_dict(w)
             else:
                 net = Residual("AMAC", {}, w).double()
@@ -427,7 +435,7 @@ def paired(out, result):
             meanlead=(100 * point.mean(1).min(0)).tolist(),
             orders=orderwin.sum(0).tolist(),
         )
-    return dict(
+    results = dict(
         dataset=S["name"],
         n=len(d.id),
         units=B,
@@ -445,6 +453,12 @@ def paired(out, result):
         snapshot=valid["parameter_snapshot_sha256"],
         states=valid["streams_verified"],
     )
+
+    from revision import evaluate
+
+    revision = evaluate(out, z, d.label, d.block, S, C, results)
+    write(out / "revision.json", revision)
+    return results
 
 
 if __name__ == "__main__":

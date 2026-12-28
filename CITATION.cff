@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this version of the AMAC software when using its code, trained models or results."
-title: "AMAC for Sequential Multimodal Affect Recognition Across Emotion and Sentiment Tasks"
+title: "AMAC for Revisable Multimodal Affect Recognition Across Arrival Orders"
 type: software
 authors:
   - family-names: Sun
@@ -8,6 +8,6 @@ authors:
   - family-names: Zhang
     given-names: Tao
 repository-code: "https://github.com/Sun668/AMAC"
-url: "https://github.com/Sun668/AMAC/tree/amac-access-20261228"
-version: "amac-access-20261228"
+url: "https://github.com/Sun668/AMAC/tree/amac-access-20261228-r2"
+version: "amac-access-20261228-r2"
 date-released: "2026-12-28"

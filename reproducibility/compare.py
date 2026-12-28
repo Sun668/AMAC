@@ -31,9 +31,14 @@ if __name__ == "__main__":
     for name, skip in [
         ("result.json", ["parameter_snapshot_sha256", "run_id", "status", "schema"]),
         ("comparisons.json", ["snapshot", "states"]),
+        ("revision.json", []),
     ]:
         ref = json.loads((args.reference / name).read_bytes())
         for key in skip:
             ref.pop(key)
         compare(ref, json.loads((args.local / name).read_bytes()), name)
+        print(name, "matches")
+    for name in ("revision_groups.csv", "revision_orders.csv"):
+        if (args.reference / name).read_text() != (args.local / name).read_text():
+            raise ValueError(name)
         print(name, "matches")

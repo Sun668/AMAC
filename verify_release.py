@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib, json, itertools
 import numpy as np
 from models import AMAC
+from reproducibility.revision import verify_aggregates
 
 ROOT = Path(__file__).resolve().parent
 
@@ -53,6 +54,13 @@ def verify(name, cfg, training):
         test.extend(c)
     check(len(set(test)) == len(test) == summary["units"], "测试分组重复")
     hashes = read(path / "checkpoints.json")
+    expected = {
+        f"fold_{i}/{filename}"
+        for i in range(len(cfg["folds"]))
+        for filename in ["frozen.json"]
+        + [f"{model}{seed}.npz" for model in ("Pool", "AMAC") for seed in seeds]
+    }
+    check(set(hashes) == expected, "Incomplete checkpoint inventory")
     for f, h in hashes.items():
         check(digest(weights / f) == h, f)
     count = 0
@@ -76,9 +84,8 @@ def verify(name, cfg, training):
             check(int(engine.w["deadline"]) == training["deadline"], "提交期限错误")
             with np.load(folder / f"Pool{seed}.npz", allow_pickle=False) as ref:
                 for a, b in [
-                    ("encoder", "cell.weight_ih"),
-                    ("offset", "cell.bias_ih"),
-                    ("recurrent", "cell.bias_hh"),
+                    ("encoder", "first.weight"),
+                    ("offset", "first.bias"),
                     ("readout", "head.weight"),
                     ("origin", "head.bias"),
                 ]:
@@ -87,6 +94,15 @@ def verify(name, cfg, training):
                 fold[key]["coverage"][1] >= training["coverage"]
                 and fold[key]["coverage"][-1] == 1,
                 "覆盖率不满足要求",
+            )
+            check(
+                "recurrent" not in engine.w
+                and engine.w["encoder"].shape
+                == (
+                    training["architectures"]["Pool"]["hidden"],
+                    len(engine.labels) * len(orders[0]),
+                ),
+                "Unexpected local encoder",
             )
             for order in orders:
                 engine.reset()
@@ -125,6 +141,7 @@ def verify(name, cfg, training):
             np.testing.assert_allclose(
                 np.mean([report["pooled"][n][a] for n in keys], axis=0), row[b]
             )
+    verify_aggregates(path, cfg, training, report)
     print(name, count, "AMAC and", count, "Pool checkpoints verified")
 
 

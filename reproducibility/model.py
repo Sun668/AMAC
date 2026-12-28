@@ -9,51 +9,24 @@ torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
 
-class Fusion(nn.Module):
-    def __init__(self, name, hidden, channels, labels, strength, power=0.0):
-        super().__init__()
-        if name not in C["architectures"]:
-            raise ValueError("未知模型")
-        self.name = name
-        self.register_buffer(
-            "strength", torch.tensor(float(strength), dtype=torch.float64)
-        )
-        self.register_buffer("power", torch.tensor(float(power), dtype=torch.float64))
-        self.channels = channels
-        self.cell = nn.GRUCell(channels * labels, hidden)
-        self.head = nn.Linear(hidden, labels)
+class LocalPool(nn.Module):
+    """Score the new channel from its distribution, pooling over visible channels."""
 
-    def step(self, p, channel, state=None):
-        # One channel's full distribution. Absent channels get zero blocks.
-        mode = F.one_hot(channel, self.channels).to(p.dtype)
-        x = (mode.unsqueeze(-1) * p.sqrt().unsqueeze(1)).flatten(1)
-        prev, n = (None, 0) if state is None else state
-        if self.name == "GRU" or not n:
-            h = self.cell(x, prev)
-        else:
-            current = self.cell(x)
-            if self.name == "Pool":
-                h = (prev * n + current) / (n + 1)
-            else:
-                # Index 1 is the update gate already present in the GRU.
-                gate = lambda w: w.chunk(3, dim=0)[1]
-                a = F.linear(x, gate(self.cell.weight_ih), gate(self.cell.bias_ih))
-                b = F.linear(prev, gate(self.cell.weight_hh), gate(self.cell.bias_hh))
-                rate = 1 / (1 + n * torch.exp(self.strength * torch.tanh((a + b) / 2)))
-                h = prev + rate * (current - prev)
-        z = self.head(h)
-        if self.name not in C["pairs"]:
-            z = z * ((n + 1) ** self.power)
-        return z, (h, n + 1)
+    def __init__(self, inputs, width, classes):
+        super().__init__()
+        self.first = nn.Linear(inputs, width)
+        self.head = nn.Linear(width, classes)
 
     def forward(self, q, order):
-        state = None
         rows = torch.arange(len(q))
-        logits = []
+        states = []
         for ch in order.unbind(-1):
-            z, state = self.step(q[rows, ch], ch, state)
-            logits.append(z)
-        return torch.stack(logits, 1)
+            mode = F.one_hot(ch, q.shape[1]).to(q.dtype)
+            x = (mode.unsqueeze(-1) * q[rows, ch].sqrt().unsqueeze(1)).flatten(1)
+            h = F.gelu(self.first(x))
+            n = len(states)
+            states.append(h if not n else (states[-1] * n + h) / (n + 1))
+        return torch.stack([self.head(h) for h in states], 1)
 
 
 def features(q):
@@ -100,15 +73,13 @@ class Residual(nn.Module):
             self.register_buffer(k, v.detach().clone())
 
     def local(self, q):
-        # Single-observation map, zero incoming hidden vector.
+        # Apply the same frozen MLP to each channel before pooling.
         root = torch.as_tensor(q[..., :K], dtype=torch.float64).sqrt()
         a = (
             torch.einsum("nmi,rmi->nmr", root, self.encoder.reshape(-1, M, K))
             + self.offset
         )
-        r, z, n = a.chunk(3, dim=-1)
-        ar, az, an = self.recurrent.chunk(3, dim=-1)
-        hidden = (1 - (z + az).sigmoid()) * (n + (r + ar).sigmoid() * an).tanh()
+        hidden = F.gelu(a)
         return F.linear(hidden, self.readout, self.origin)
 
     def standard(self, q):

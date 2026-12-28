@@ -1,14 +1,13 @@
 {
   "status": "passed",
-  "run_id": "grouped_01",
-  "parameter_snapshot_sha256": "4c2691299b6235db47c84d963102edfcefda748b8f3dd99e2d7a47612e990c4c",
-  "peak_bytes": 892420096,
-  "result_sha256": "60cbc7f157ae3aca3976596d84640d4b75385d6170ebb8eb026cf5126d1a186c",
   "disjoint_groups": true,
   "streams_verified": 237762,
   "rows": 4403,
   "blocks": 145,
-  "min_c2": 0.9133560348089292,
+  "min_c2": 0.9095724555429436,
   "c2_pass": true,
-  "all_submitted": true
+  "all_submitted": true,
+  "parameter_snapshot_sha256": "690c92b19e61eabe5e96cd83d31e95a6a574be140bde877098555968657ab0e3",
+  "run_id": "local_01",
+  "result_sha256": "b9d2354afcdd2624d035ef62b2e82250064b61a38605dbacc078c1b333651a02"
 }

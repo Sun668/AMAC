@@ -1,0 +1,193 @@
+{
+  "rows": 4403,
+  "paths_by_seed": 26418,
+  "groups": 145,
+  "methods": {
+    "latest": {
+      "frozen_first_accuracy": 44.37126201832084,
+      "actual_final_accuracy": 44.37126201832084,
+      "first_wrong_final_correct": 25.179801650389887,
+      "first_correct_final_wrong": 25.179801650389887,
+      "first_and_final_differ": 60.13324248618366,
+      "counts_all_seeds": {
+        "path_seed_pairs": 79254,
+        "corrected": 19956,
+        "spoiled": 19956,
+        "first_step_histogram": [
+          79254,
+          0,
+          0
+        ]
+      },
+      "net_pp_and_group_ci": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "net_pp_by_order": {
+        "TAV": -41.06291165114694,
+        "TVA": -16.602316602316602,
+        "ATV": -24.460595048830346,
+        "AVT": 16.602316602316602,
+        "VTA": 24.460595048830346,
+        "VAT": 41.06291165114694
+      },
+      "final_differs_across_orders_pct": 83.6929366341131,
+      "same_order_seed_minimum_pp": -41.06291165114694
+    },
+    "mean": {
+      "frozen_first_accuracy": 44.37126201832084,
+      "actual_final_accuracy": 63.86554621848739,
+      "first_wrong_final_correct": 26.996744643803467,
+      "first_correct_final_wrong": 7.502460443636914,
+      "first_and_final_differ": 39.768339768339764,
+      "counts_all_seeds": {
+        "path_seed_pairs": 79254,
+        "corrected": 21396,
+        "spoiled": 5946,
+        "first_step_histogram": [
+          79254,
+          0,
+          0
+        ]
+      },
+      "net_pp_and_group_ci": [
+        19.49428420016655,
+        17.924018482977303,
+        21.226252464866768
+      ],
+      "net_pp_by_order": {
+        "TAV": 0.27254144901203725,
+        "TVA": 0.27254144901203725,
+        "ATV": 16.87485805132864,
+        "AVT": 16.87485805132864,
+        "VTA": 41.33545310015898,
+        "VAT": 41.33545310015898
+      },
+      "final_differs_across_orders_pct": 0.0,
+      "same_order_seed_minimum_pp": 0.27254144901203725
+    },
+    "fixed": {
+      "frozen_first_accuracy": 44.65515936104171,
+      "actual_final_accuracy": 63.86554621848739,
+      "first_wrong_final_correct": 26.52736770383829,
+      "first_correct_final_wrong": 7.316980846392611,
+      "first_and_final_differ": 38.928003633885986,
+      "counts_all_seeds": {
+        "path_seed_pairs": 79254,
+        "corrected": 21024,
+        "spoiled": 5799,
+        "first_step_histogram": [
+          78084,
+          1032,
+          138
+        ]
+      },
+      "net_pp_and_group_ci": [
+        19.21038685744568,
+        17.649172289300555,
+        20.949826692490426
+      ],
+      "net_pp_by_order": {
+        "TAV": 0.3861003861003861,
+        "TVA": 0.34067681126504656,
+        "ATV": 16.511469452645926,
+        "AVT": 16.85214626391097,
+        "VTA": 40.54054054054054,
+        "VAT": 40.63138769021122
+      },
+      "final_differs_across_orders_pct": 1.0447422212128095,
+      "same_order_seed_minimum_pp": 0.34067681126504656
+    },
+    "Pool": {
+      "frozen_first_accuracy": 67.91202967673556,
+      "actual_final_accuracy": 72.57173139526081,
+      "first_wrong_final_correct": 8.094228682463976,
+      "first_correct_final_wrong": 3.4345269639387284,
+      "first_and_final_differ": 13.574078279960633,
+      "counts_all_seeds": {
+        "path_seed_pairs": 79254,
+        "corrected": 6415,
+        "spoiled": 2722,
+        "first_step_histogram": [
+          39864,
+          34599,
+          4791
+        ]
+      },
+      "net_pp_and_group_ci": [
+        4.659701718525247,
+        3.772536465172721,
+        5.634732032185445
+      ],
+      "net_pp_by_order": {
+        "TAV": 0.36338859868271634,
+        "TVA": 0.4542357483533955,
+        "ATV": 4.209251268074798,
+        "AVT": 10.86380498145204,
+        "VTA": 1.4384132031190855,
+        "VAT": 10.629116511469453
+      },
+      "final_differs_across_orders_pct": 0.0,
+      "same_order_seed_minimum_pp": -0.02271178741766977
+    },
+    "AMAC": {
+      "frozen_first_accuracy": 72.05693088046029,
+      "actual_final_accuracy": 77.10778004895651,
+      "first_wrong_final_correct": 7.904963787316728,
+      "first_correct_final_wrong": 2.854114618820501,
+      "first_and_final_differ": 12.282029929088752,
+      "counts_all_seeds": {
+        "path_seed_pairs": 79254,
+        "corrected": 6265,
+        "spoiled": 2262,
+        "first_step_histogram": [
+          39308,
+          35005,
+          4941
+        ]
+      },
+      "net_pp_and_group_ci": [
+        5.050849168496226,
+        4.418464763991298,
+        5.612579684797232
+      ],
+      "net_pp_by_order": {
+        "TAV": 3.0963736846089787,
+        "TVA": 1.8775077598607008,
+        "ATV": 4.708910591263533,
+        "AVT": 8.993867817397229,
+        "VTA": 3.1872208342796573,
+        "VAT": 8.441214323567264
+      },
+      "final_differs_across_orders_pct": 6.109470815353168,
+      "same_order_seed_minimum_pp": 1.4308426073131957
+    }
+  },
+  "most_frequent_visible_A_A_B_by_order_and_labels": {
+    "order": "VAT",
+    "first_two": "negative",
+    "final": "positive",
+    "total": 329,
+    "corrected": 231,
+    "spoiled": 53,
+    "both_wrong": 45
+  },
+  "AMAC_minus_Pool_pp": {
+    "first": [
+      4.144901203724733,
+      3.350582135625494,
+      5.005353111729989
+    ],
+    "gain": [
+      0.3911474499709793,
+      -0.41070350946423706,
+      1.1847474921824148
+    ],
+    "final": [
+      4.536048653695713,
+      3.576778282637939,
+      5.477327082141194
+    ]
+  }
+}

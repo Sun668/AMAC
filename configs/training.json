@@ -81,7 +81,8 @@
     "Pool": {
       "hidden": 48,
       "epochs": 12,
-      "lr": 0.015
+      "lr": 0.015,
+      "activation": "gelu"
     },
     "AMAC": {
       "hidden": 32,
@@ -106,7 +107,8 @@
     "temperature": [
       0.2,
       20
-    ]
+    ],
+    "phase_two_rng": "Restore the seed state after a reference GRUCell and its linear readout were initialized."
   },
   "auxiliary": {
     "coefficient": 1.0,
