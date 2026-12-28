@@ -1,86 +1,48 @@
-# Minimal supplementary reproduction — amac-access-20261028-r2
+# Reproduction guide
 
-This directory reproduces the supplementary nested source-prefix comparison,
-positive-revision-cost follow-up, current Go replay, and prespecified information-block / zero-margin controls. It retains only the
-used fitting/decision code, independent validators, frozen scientific protocol
-templates, and the MIT author-code reference used by the comparator. It omits
-exploratory conditions, NAS utilities, recovered development programs and tests
-of experimental scaffolding. Core model/API regression tests remain in models/.
-The older official-split and EmotionTalk evidence is archived separately; this
-entry point does not claim to retrain those historical experiments.
+## Environment
 
-Use CPython 3.9.6, the included macOS arm64 dependency lock, and Go 1.26.3.
-Cross-platform bitwise equivalence is unverified. Install dependencies into a
-separate environment. No language-model API, cloud rental, or paid endpoint is
-used. The frozen limit is one numerical worker, 1,800 seconds and 8 GiB RSS per
-condition. The original measured nested runs each took about 41–42 seconds on
-the checked machine; this is not a hardware-independent runtime guarantee.
-
-## Input
-
-Obtain CH-SIMS v2 `unaligned.pkl` under the dataset's terms. The expected SHA-256 is
-`c5327d86ff1521395935d7b2929a3d3a56a9770a32edeb1feb16eac89177f8c5`
-(3,620,390,413 bytes). Official processed-feature location:
-https://drive.google.com/drive/folders/12OSoUvd45wlqg7SZENhhLzzcLyJY76mg
-The recovered mirror and exact identity are documented in
-`paper/evidence/nested_release_compatibility_20261027/data_recovery.json`.
-The input hash is checked before unpickling. Restricted inputs and row-level
-results are excluded from Git and the manuscript source archive.
-
-## Reproduce
-
-Run these commands from this directory, replacing the two example input/work
-paths with local paths. The work directory must not exist and must be outside
-this source directory. Initialization references the original input through a
-read-only symlink, then creates pooled features and source-group partitions.
-An optional `--pooled-dir` accepts the exact SHA-verified recovered cache.
+We verified CPU fitting on Apple silicon with Python 3.9.6 and the [pinned numerical packages](../requirements.txt). GPU execution was not used. Arithmetic and decoder versions can affect exact matches. Run from the repository root. Use fresh output directories and keep licensed material outside Git.
 
 ```sh
-python -m pip install -r requirements-lock.txt
-python reproduce.py init --work-dir /tmp/amac-reproduce --input /path/to/unaligned.pkl
-python reproduce.py freeze --work-dir /tmp/amac-reproduce --condition nested --run-id nested_reproduction
-python reproduce.py run --work-dir /tmp/amac-reproduce --run-id nested_reproduction
-python reproduce.py validate --work-dir /tmp/amac-reproduce --run-id nested_reproduction
-python reproduce.py freeze --work-dir /tmp/amac-reproduce --condition positive-cost --run-id positive_reproduction
-python reproduce.py run --work-dir /tmp/amac-reproduce --run-id positive_reproduction
-python reproduce.py validate --work-dir /tmp/amac-reproduce --run-id positive_reproduction
-python reproduce.py freeze --work-dir /tmp/amac-reproduce --condition replay --run-id replay_reproduction --source-run nested_reproduction
-python reproduce.py run --work-dir /tmp/amac-reproduce --run-id replay_reproduction
-python reproduce.py validate --work-dir /tmp/amac-reproduce --run-id replay_reproduction
-python reproduce.py freeze --work-dir /tmp/amac-reproduce --condition ablation --run-id ablation_reproduction --source-run nested_reproduction
-python reproduce.py run --work-dir /tmp/amac-reproduce --run-id ablation_reproduction
-python reproduce.py validate --work-dir /tmp/amac-reproduce --run-id ablation_reproduction
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r reproducibility/requirements-media.txt
+python verify_release.py
 ```
 
-Each freeze writes a new parameter snapshot and exact source archive. Execution
-checks source/input hashes and refuses an existing output directory. Validation
-independently recomputes state transitions, metrics and group intervals, checks
-every native Economy-K path against the author's functions, and archives the
-closed run. Never change scientific templates after examining a new result.
-The protocol profile is `protocols/governance.json`; the optional Research
-Experiment Governor preflight can check each frozen run before execution.
-The runner's own identity and overwrite checks do not depend on that plugin.
+Media extraction also requires FFmpeg on PATH. Obtain the six upstream files listed in [sensors.json](../configs/sensors.json) from the pinned providers, using the specified local filenames under `assets/`. The extractor validates each SHA-256. It reads the text representation before the classifier, hidden speech frames from emotion2vec+ base and FER+ activations from faces detected by YuNet. The models run locally.
 
-Outputs live only in the separate work directory. A fresh source binding is
-expected: this curated release replaces the historical operational source set
-and has a new snapshot hash. `provenance.json` lists unchanged runner hashes and
-unchanged historical function extracts. Fresh runs must be compared by arrays,
-parameters and metrics rather than by timestamps or serialized checkpoint bytes.
+## Prepare the licensed data
 
-The comparator is a three-stage adaptation of author Economy-K code, not the
-original Economy-gamma benchmark. Source-prefix isolation is retrospective and
-does not establish speaker/environment independence. Native and forced-TAV
-comparators have different endpoints; the native method has lower reference
-final-decision cost in the reported comparison.
+Use [EmotionTalk](https://huggingface.co/datasets/BAAI/Emotiontalk) and the supervised [CH-SIMS v2 collection](https://huggingface.co/datasets/tamb2203579/CH-SIMSv2) under the applicable terms. Prepare two local UTF-8 JSON Lines manifests per dataset in the same row order as the source annotations. Give each example a unique integer or string ID of a consistent type. The manifests are separate so the encoder never receives the reference labels.
 
-## Information-block protocol and result boundary
+- Each media row has fields `id`, `text` (the transcript) and `media` (a path to a clip relative to the manifest). Keep one row per utterance. Use the original clip for both audio and video.
+- Each annotation row has fields `id`, `group`, `label` (the integrated class name), `mono` (a dictionary of single-channel class names keyed by T, A and V) and `reliability` (a dictionary of numerical weights keyed the same way).
+- EmotionTalk uses the 19,250 utterances and integer recording groups 1–15. Use the seven class names in [the protocol](../configs/emotiontalk.json). Weight each single-channel judgment by its agreement times confidence.
+- CH-SIMS v2 uses all 4,403 rows, with the original `video_id` string as group. Read `Raw/{video_id}/{clip_id}.mp4` and the corresponding `text`. Map the signs of `label`, `label_T`, `label_A` and `label_V` to negative, neutral and positive. Use unit reliability. The [protocol](../configs/chsimsv2.json) gives the logit grouping and all 145 video IDs. Sum evidence via log-sum-exp within each target group, omitting surprise. The one undetected face contributes uniform probabilities and zero features. It remains in the evaluation.
 
-The ablation condition consumes the independently validated nested run, binds
-every upstream artifact, reuses its frozen predictions, then refits four
-correctness inputs and reselects policies on the same non-test pools. Omitted
-coordinates are zeroed before scaling. Full-score zero-margin controls reselect
-only the threshold. The primary prediction-only minus full H0 error contrast
-did not detect an incremental benefit of explicit stage/modality inputs; a
-negative result is valid and is not a reason to retune. The nine planned
-contrasts, proper-score definitions and coverage rule are frozen in the protocol.
-Other intervals are nominal/descriptive. Probabilities are not guaranteed risks.
+Set TASK to either `emotiontalk` or `chsimsv2`. Repeat separately for the other task.
+
+```sh
+TASK=emotiontalk
+P=configs/$TASK.json
+D=data/$TASK
+python reproducibility/encode.py "$P" assets "$D/media.jsonl" "$D/features.npz"
+python reproducibility/pack.py "$P" "$D/features.npz" "$D/annotations.jsonl" "$D/input.npz"
+```
+
+The packed arrays are `ids`, `z`, `g`, `y`, `mono` and `human`. Each row of z has three channel vectors, ordered T, A, V. Each vector contains K logits, three quality measurements and 2,048 hidden features with right zero padding. Text uses 768 values and an alphanumeric count. Audio uses 1,536 values, waveform sample count and discarded probability mass. Vision uses 2,048 values, face count, multiple-face frame count and discarded mass. See [encode.py](encode.py) for the exact positions. Integrated and auxiliary labels are zero-based indices in protocol order.
+
+## Replay or fit
+
+```sh
+python reproducibility/train.py "$P" "$D/input.npz" "outputs/$TASK-replay" --weights "weights/$TASK"
+python reproducibility/train.py "$P" "$D/input.npz" "outputs/$TASK-refit"
+python reproducibility/compare.py "results/$TASK" "outputs/$TASK-replay"
+python reproducibility/compare.py "results/$TASK" "outputs/$TASK-refit"
+```
+
+The first command loads the original fold models and thresholds. The second trains each fold from scratch with [the same schedule](../configs/training.json). Fitting uses only training groups. The integrated label supervises all three arrivals. During the second fit, a weighted auxiliary loss supervises the first observation. Gate calibration uses separate groups without labels. Test groups supply the reported scores. The three rules and learned models see the same six orders per item. Each fit uses the protocol's group split, independent of the providers' standard partitions.
+
+Each run writes fold predictions locally and produces aggregate result and comparison files. The comparison checks counts, rates, paired intervals and order-specific summaries. Original validation metadata and execution hashes refer to the archived run. The public runner omits those administrative fields. The original individual predictions and calibration inputs are withheld.

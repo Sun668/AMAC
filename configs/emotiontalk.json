@@ -1,0 +1,210 @@
+{
+  "name": "EmotionTalk",
+  "labels": [
+    "angry",
+    "disgusted",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "channels": [
+    "T",
+    "A",
+    "V"
+  ],
+  "orders": [
+    [
+      "T",
+      "A",
+      "V"
+    ],
+    [
+      "T",
+      "V",
+      "A"
+    ],
+    [
+      "A",
+      "T",
+      "V"
+    ],
+    [
+      "A",
+      "V",
+      "T"
+    ],
+    [
+      "V",
+      "T",
+      "A"
+    ],
+    [
+      "V",
+      "A",
+      "T"
+    ]
+  ],
+  "folds": [
+    {
+      "groups": {
+        "train": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cal": [
+          10,
+          11,
+          12
+        ],
+        "test": [
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "groups": {
+        "train": [
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "cal": [
+          7,
+          8,
+          9
+        ],
+        "test": [
+          10,
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "groups": {
+        "train": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3
+        ],
+        "cal": [
+          4,
+          5,
+          6
+        ],
+        "test": [
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "groups": {
+        "train": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "cal": [
+          1,
+          2,
+          3
+        ],
+        "test": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "groups": {
+        "train": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "cal": [
+          13,
+          14,
+          15
+        ],
+        "test": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "usable": 19250,
+  "columns": {
+    "id": "ids",
+    "evidence": "z",
+    "label": "y",
+    "group": "g"
+  },
+  "auxiliary": {
+    "labels": "mono",
+    "reliability": "human"
+  },
+  "label_sets": [
+    [
+      "angry"
+    ],
+    [
+      "disgusted"
+    ],
+    [
+      "fearful"
+    ],
+    [
+      "happy"
+    ],
+    [
+      "neutral"
+    ],
+    [
+      "sad"
+    ],
+    [
+      "surprised"
+    ]
+  ]
+}

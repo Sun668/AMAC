@@ -1,0 +1,115 @@
+{
+  "seeds": [
+    20261227,
+    1,
+    12
+  ],
+  "coverage": 0.9,
+  "deadline": 3,
+  "projection": {
+    "width": 2048,
+    "channel": 0,
+    "index": 0,
+    "atol": 1e-05,
+    "epsilon": 0.001,
+    "clip": 4,
+    "channels": [
+      1,
+      2
+    ],
+    "reading": 768,
+    "widths": [
+      768,
+      768,
+      1024
+    ]
+  },
+  "resources": {
+    "cores": 1,
+    "threads": 1,
+    "seconds": 1200,
+    "gib": 8,
+    "api_usd": 0
+  },
+  "bootstrap": {
+    "n": 2000,
+    "seed": 20261227
+  },
+  "sensor": {
+    "schema": [
+      [
+        "alnum",
+        null,
+        null
+      ],
+      [
+        "samples",
+        null,
+        [
+          "dropped",
+          0
+        ]
+      ],
+      [
+        "faces",
+        "multiple",
+        [
+          "dropped",
+          1
+        ]
+      ]
+    ],
+    "mask": {
+      "blind": [
+        0,
+        0,
+        0
+      ],
+      "length": [
+        1,
+        0,
+        0
+      ],
+      "full": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "architectures": {
+    "Pool": {
+      "hidden": 48,
+      "epochs": 12,
+      "lr": 0.015
+    },
+    "AMAC": {
+      "hidden": 32,
+      "epochs": 12,
+      "lr": 0.015,
+      "dropout": 0.45
+    }
+  },
+  "policy": {
+    "initial_quantile": 0.5,
+    "design_coverage": 0.94,
+    "fixed_quantile": 0.03,
+    "step": 0.01
+  },
+  "pairs": [
+    "Pool"
+  ],
+  "training": {
+    "weight_decay": 0.1,
+    "batch": 512,
+    "clip": 1,
+    "temperature": [
+      0.2,
+      20
+    ]
+  },
+  "auxiliary": {
+    "coefficient": 1.0,
+    "objective": "Add reliability-weighted first-channel CE divided by sequence length only in the second fit. Original three terms unmodified."
+  }
+}

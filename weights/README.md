@@ -1,33 +1,7 @@
-# Released weights
+# Checkpoints
 
-- chsimsv2_correctness_ensemble.pt: five frozen CH-SIMS v2 correctness MLPs.
-- chsimsv2_masked_fusion.pt: frozen full masked-fusion backbone, fold metadata,
-  modality scalers, and five correctness MLPs.
-- emotiontalk_correctness_ensemble.pt: five frozen annotation-derived
-  EmotionTalk correctness MLPs.
-- chsimsv2_nested_fold0_correctness.pt through
-  chsimsv2_nested_fold4_correctness.pt: five independently evaluated correctness
-  members per outer source-prefix fold, from nested_source_revocable_v2.
+Choose the task, then the fold and seed. Each directory contains three AMAC files, three Pool files and one frozen calibration record. The suffix in `AMAC12.npz` denotes seed 12. Each fit uses its own local feature statistics. The evaluation averages scores at the metric level across the three fits. There is no seed ensemble or single model trained on the complete test corpus.
 
-The primary Ridge backbones have no original serialized checkpoint. They are
-deterministically refit from the restricted official CH-SIMS v2 feature
-container by models.training.fit_ridge_backbones. No reconstructed or post-hoc
-Ridge weight is presented as an original artifact.
+The NumPy archives contain numeric tensors and, for AMAC, the label and channel vocabulary, temperatures, first-report thresholds and deadline. Load with `allow_pickle=False`. Pool uses the temperature and gap thresholds in the corresponding `frozen.json`. The same file contains the Fixed rule's threshold.
 
-The nested files require the matching fold's upstream predictions and selected
-seed-specific threshold/margin. They do not include Ridge backbones. The paper
-reports the mean of individual-seed policies, not a policy over mean scores.
-All 23 files have source runs and SHA-256 entries in manifest.json and
-SHA256SUMS. The five nested full files were released with amac-access-20261028.
-The fifteen information-block files are added in amac-access-20261028-r2;
-full and zero-margin controls reuse the five nested full files.
-
-PyTorch checkpoints can execute Python during deserialization. Load only files
-whose hashes match SHA256SUMS.
-
-Nonfull filenames are `chsimsv2_information_{block}_fold{0..4}_correctness.pt`,
-where block is prediction, prediction_stage or availability. They originate
-from information_blocks_v1. Their opt-in architecture.input_mask_indices list
-retains those coordinates and enforces pre-scaling masking in the public loader.
-All members require the matching fold's upstream predictions; these weights do
-not establish metadata benefit. The primary ablation outcome was null.
+The hash inventories for [EmotionTalk](../results/emotiontalk/checkpoints.json) and [CH-SIMS v2](../results/chsimsv2/checkpoints.json) link the files to the evaluated fits. The [protocols](../configs/) identify the held-out group for each fold. Only use the corresponding held-out checkpoint when scoring a corpus observation.

@@ -1,67 +1,56 @@
 # AMAC
 
-**Risk-Aware Commitment under Asynchronous Modality Arrival for Multimodal Affective Agents**
+**Sequential multimodal affect recognition across emotion and sentiment tasks**
 
-Shumao Sun and Tao Zhang · Software and experimental artifacts · `amac-access-20261028-r2`
+[Versioned release](https://github.com/Sun668/AMAC/tree/amac-access-20261228) · [Accuracy and coverage](results/README.md) · [Reproduce the experiments](reproducibility/README.md) · [Citation](CITATION.cff)
 
-When an agent receives text, audio and video at different times, its initial estimate can change as more evidence arrives. The Anytime Multimodal Affect Contract (AMAC) separates the current estimate from the state exposed to the agent. It can **wait**, **commit**, **hold** or **revise**. On the last arrival, the committed state always matches the prediction from all three modalities.
+AMAC updates a class distribution as text, audio and visual observations arrive. We tested the same architecture on seven emotion classes in EmotionTalk and three sentiment classes in CH-SIMS v2. Each dataset has its own training folds, weights, temperatures and thresholds. These results measure architecture reuse with local supervision. They do not establish transfer of frozen weights between datasets.
 
-[Results and evidence](results/README.md) · [Reproduction guide](reproducibility/README.md) · [Python models](models/README.md) · [Go contract](models/go/README.md) · [Citation](CITATION.cff)
+## Results
 
-## Try the policy without a dataset
+Each cell shows **accuracy among reported labels / coverage**, in percent. Accuracy counts the current label after each arrival, including any revision. Waiting paths count only toward the coverage denominator.
 
-Run from the repository root. The Go example uses two synthetic sessions. Each observation supplies the prediction and correctness estimate available at that stage.
+| Dataset | Method | First | Second | Third |
+|---|---|---:|---:|---:|
+| EmotionTalk | AMAC | 63.56 / 50.32 | 61.56 / 94.15 | 64.94 / 100.00 |
+| EmotionTalk | Latest | 45.48 / 100.00 | 45.48 / 100.00 | 45.48 / 100.00 |
+| EmotionTalk | Mean | 45.48 / 100.00 | 52.27 / 100.00 | 56.35 / 100.00 |
+| EmotionTalk | Fixed | 47.10 / 91.72 | 52.54 / 98.07 | 56.01 / 100.00 |
+| EmotionTalk | Pool | 59.35 / 50.01 | 57.98 / 94.11 | 60.53 / 100.00 |
+| CH-SIMS v2 | AMAC | 78.28 / 49.45 | 74.30 / 93.69 | 77.16 / 100.00 |
+| CH-SIMS v2 | Latest | 44.37 / 100.00 | 44.37 / 100.00 | 44.37 / 100.00 |
+| CH-SIMS v2 | Mean | 44.37 / 100.00 | 57.25 / 100.00 | 63.87 / 100.00 |
+| CH-SIMS v2 | Fixed | 44.58 / 98.52 | 57.24 / 99.83 | 63.87 / 100.00 |
+| CH-SIMS v2 | Pool | 73.29 / 50.29 | 68.89 / 93.94 | 72.48 / 100.00 |
+
+The three probability rules use the same calibrated channel probabilities. AMAC also uses encoder representations, quality measurements and training-only single-channel annotations. Pool is the learned first-stage comparison. [Compulsory predictions, error rates and order breakdowns](results/README.md) help interpret the different early coverage levels.
+
+## Run a streaming example
+
+Python and NumPy are enough for verification and synthetic inference. Run from the repository root.
 
 ```sh
-git clone https://github.com/Sun668/AMAC.git
-cd AMAC
+python3 -m pip install numpy==2.0.2
 python3 verify_release.py
-demo=$(mktemp -d)
-(cd models/go && go run ./cmd/replay --input ../../examples/replay.jsonl --output "$demo/actions.jsonl")
-cat "$demo/actions.jsonl"
+python3 -m examples.replay weights/emotiontalk/fold_0/AMAC1.npz
+python3 -m examples.replay weights/chsimsv2/fold_0/AMAC1.npz
 ```
 
-| Session | Arrival order | Decisions | What happens |
-| --- | --- | --- | --- |
-| 1 | Text → audio → video | WAIT → COMMIT → REVISE | The first estimate falls below the threshold. The complete input changes the committed state. |
-| 2 | Video → text → audio | COMMIT → HOLD → HOLD | The second prediction changes but its score falls below the revision threshold. The final prediction confirms the first state. |
+Use one [AMAC instance](models/stream.py) per stream. Call `observe_logits(channel, logits, metadata, features)` once per arrival. Supply channel logits in the checkpoint label order, three quality measurements, and a hidden vector. The model applies its fitted temperature. Use `observe` for already calibrated probabilities. Call `reset()` before a new clip.
 
-The verifier needs only the Python standard library. It checks file hashes, model provenance and the links between stored parameter snapshots and validation reports. It does not train models or load checkpoint objects.
+- `scores` is the class distribution. `candidate` is its maximum-probability class index.
+- `reported` is the label index visible to the caller, or −1 while waiting. Map nonnegative indices through `model.labels`.
+- The first report uses calibrated gates on steps one and two and is compulsory by step three. Once a report exists, the leading class can change after each arrival. Exact ties retain the reported class.
 
-## Test the models
+## What is included
 
-The reference environment used macOS on Apple silicon, CPython 3.9.6 and Go 1.26.3. The lock file records this environment. Install the dependencies in a separate environment. Numerical equivalence across platforms has not been established.
+- [Frozen encoder settings](configs/sensors.json) and [local extraction](reproducibility/encode.py) for text, speech and faces.
+- [Feature construction and recurrent fusion](reproducibility/model.py), [training, calibration and evaluation](reproducibility/train.py), plus [NumPy inference](models/stream.py).
+- [30 AMAC and 30 Pool checkpoints](weights/README.md) with the original per-fold calibration records.
+- [Aggregate evidence](results/) for five grouped folds, three seeds, six arrival orders and three steps. Raw data and upstream assets must be obtained separately under the [providers' terms](NOTICE.md).
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements-lock.txt
-python -m unittest models.test_models
-(cd models/go && go test ./... && go vet ./...)
-```
+## Cite this release
 
-The [23 checkpoint files](weights/README.md) cover the correctness models, masked-fusion backbone and nested information-block experiments. The Ridge backbones are refitted from the licensed features. The following example uses a synthetic 25-dimensional vector and reports one score for each fitted seed.
+Sun and Zhang. *AMAC for Sequential Multimodal Affect Recognition Across Emotion and Sentiment Tasks*. Software and experimental artifacts, [amac-access-20261228](https://github.com/Sun668/AMAC/tree/amac-access-20261228).
 
-```sh
-python -m models.infer weights/chsimsv2_nested_fold0_correctness.pt \
-  --features '[-0.4,0.4,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0]'
-```
-
-For the paper's metrics, apply the policy separately for each seed before averaging results. The mean score from this example is an inspection aid.
-
-## Reproduce the supplementary experiments
-
-Obtain the official CH-SIMS v2 processed features under the [dataset provider's terms](https://thuiar.github.io/sims.github.io/chsims). Follow the [step-by-step commands](reproducibility/README.md) in a fresh directory outside this repository. The runner checks the input digest, freezes the parameters and validates each run independently.
-
-| Condition | Required input | Archived evidence |
-| --- | --- | --- |
-| Nested source-prefix comparison | CH-SIMS v2 features | [Results](paper/evidence/nested_source_revocable_v2/result.json) |
-| Fixed positive revision cost | Same features | [Results](paper/evidence/nested_source_positive_cost_v1/result.json) |
-| Go replay | Validated nested predictions | [State and action checks](paper/evidence/current_go_nested_replay_v1/validator.json) |
-| Information-block ablation and zero-margin controls | Validated nested predictions | [Results](paper/evidence/information_blocks_v1_validated/result.json) |
-
-The [evidence index](results/README.md) also covers earlier experiments on the official split and EmotionTalk. Those records document the reported results. The portable runner covers the four supplementary conditions only. Raw media, restricted input containers and individual prediction records are excluded.
-
-## Attribution
-
-See [CITATION.cff](CITATION.cff) for the authors and software version. [NOTICE.md](NOTICE.md) describes the original materials, third-party code and dataset access.
+The previous research protocol remains available at [amac-access-20261028-r2](https://github.com/Sun668/AMAC/tree/amac-access-20261028-r2). Its software and weights belong to that protocol.

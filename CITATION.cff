@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use these research artifacts, please cite the AMAC manuscript and identify the software version."
-title: "AMAC: Risk-Aware Commitment under Asynchronous Modality Arrival for Multimodal Affective Agents"
+message: "Please cite this version of the AMAC software when using its code, trained models or results."
+title: "AMAC for Sequential Multimodal Affect Recognition Across Emotion and Sentiment Tasks"
 type: software
 authors:
   - family-names: Sun
@@ -8,4 +8,6 @@ authors:
   - family-names: Zhang
     given-names: Tao
 repository-code: "https://github.com/Sun668/AMAC"
-version: "amac-access-20261028-r2"
+url: "https://github.com/Sun668/AMAC/tree/amac-access-20261228"
+version: "amac-access-20261228"
+date-released: "2026-12-28"

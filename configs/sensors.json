@@ -1,0 +1,77 @@
+{
+  "maps": [
+    [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      7
+    ],
+    [
+      4,
+      5,
+      6,
+      1,
+      0,
+      3,
+      2
+    ]
+  ],
+  "node": "ReLU670_Output_0",
+  "det_size": 320,
+  "spare_score": 0.35,
+  "det_nms": 0.3,
+  "det_k": 5000,
+  "nodes": [
+    "/m/Div_output_0",
+    "/m/head/norm/LayerNormalization_output_0"
+  ],
+  "width": 768,
+  "limit": 256,
+  "sample_rate": 16000,
+  "longest_seconds": 20,
+  "frames": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "vocabulary": [
+    "angry",
+    "disgusted",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "files": {
+    "tokenizer.json": {
+      "sha256": "4379fe7f4a7af10b1ac15ffc8ae90f446f92082393699e9dd54b8c3b5ec0abad",
+      "url": "https://huggingface.co/Horizon-Labs/multilingual-basic-emotions-base/resolve/5d4d61a2179c6190140a01cbefd7fde1492345cb/tokenizer.json"
+    },
+    "text.onnx": {
+      "sha256": "1a5d85f0addca99bca2d187b3e88216e52227a62e74763199675c450e2321d17",
+      "url": "https://huggingface.co/Horizon-Labs/multilingual-basic-emotions-base/resolve/5d4d61a2179c6190140a01cbefd7fde1492345cb/onnx/model_quantized.onnx"
+    },
+    "face.onnx": {
+      "sha256": "a2a2ba6a335a3b29c21acb6272f962bd3d47f84952aaffa03b60986e04efa61c",
+      "url": "https://huggingface.co/onnxmodelzoo/emotion-ferplus-8/resolve/4d016bfebdb4122b1f37511c5a9d40b5c87054a8/emotion-ferplus-8.onnx"
+    },
+    "audio.onnx": {
+      "sha256": "a9ddcc2f4254c3da1dc2a51ea5e38df32e2a84724519e343499f05f0ea2b3506",
+      "url": "https://huggingface.co/ziyu12345/emotion2vec_plus_base_onnx/resolve/041e7567f80554b846645a87b6d4d032ee949573/emotion2vec_plus_base.onnx"
+    },
+    "head.json": {
+      "sha256": "69666ff0d2873f016f5a8187b685e32a2c419130876bf97b069c981c44cfe02c",
+      "url": "https://huggingface.co/ziyu12345/emotion2vec_plus_base_onnx/resolve/041e7567f80554b846645a87b6d4d032ee949573/emotion2vec_head.json"
+    },
+    "detect.onnx": {
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "url": "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx"
+    }
+  }
+}

@@ -1,8 +1,0 @@
-{
-  "status": "completed_valid",
-  "parameter_snapshot_sha256": "e220de4a13f2148c3245e4128855fb65ad9fafe0b7504cbc3d2191e733090daa",
-  "valid_result": true,
-  "primary_error_gate_passed": true,
-  "scope": "Retrospective source-ID-prefix grouped validation and author Economy-K implementation adaptation; not a speaker-independent benchmark or original Economy-gamma replication.",
-  "no_retuning_after_test": true
-}
